@@ -177,6 +177,13 @@ input:focus,select:focus,.btn:focus-visible,.filtre:focus-visible,.ikon-btn:focu
             <button class="filtre" data-filtre="favori" type="button">Favoriler</button>
           </div>
           <input type="search" id="arama" placeholder="Marka veya model ara">
+          <select id="siralama" aria-label="Sıralama">
+  <option value="varsayilan">Sıralama: Eklenme sırası</option>
+  <option value="marka-az">Marka A-Z</option>
+  <option value="marka-za">Marka Z-A</option>
+  <option value="yil-yeni">Model yılı: Yeniden eskiye</option>
+  <option value="yil-eski">Model yılı: Eskiden yeniye</option>
+</select>
         </div>
         <p id="sayac" class="sayac"></p>
         <div id="aracListesi" class="arac-listesi"></div>
@@ -215,6 +222,8 @@ const aracListesi = document.getElementById("aracListesi");
 const bosMesaj = document.getElementById("bosMesaj");
 const sayac = document.getElementById("sayac");
 const arama = document.getElementById("arama");
+const siralama = document.getElementById("siralama");
+
 
 // ---------- Kullanıcı ----------
 function kullaniciyiGoster() {
@@ -301,10 +310,18 @@ function listele() {
 
   const gosterilecek = araclar.filter(function (a) {
     const filtreUyar = aktifFiltre === "tumu" || a.favori;
-    const metin = (a.marka + " " + a.model).toLowerCase();
+   const metin = (a.marka + " " + a.model + " " + a.yil + " " + a.yakit).toLowerCase();
     return filtreUyar && metin.includes(aranan);
   });
-
+  gosterilecek.sort(function (a, b) {
+    switch (siralama.value) {
+      case "marka-az": return (a.marka + a.model).localeCompare(b.marka + b.model, "tr");
+      case "marka-za": return (b.marka + b.model).localeCompare(a.marka + a.model, "tr");
+      case "yil-yeni": return b.yil - a.yil;
+      case "yil-eski": return a.yil - b.yil;
+      default: return a.id - b.id;
+    }
+  });
   aracListesi.innerHTML = "";
 
   gosterilecek.forEach(function (a) {
@@ -398,7 +415,7 @@ document.querySelectorAll(".filtre").forEach(function (btn) {
   });
 });
 arama.addEventListener("input", listele);
-
+siralama.addEventListener("change", listele);
 // ---------- Başlat ----------
 kullaniciyiGoster();
 
