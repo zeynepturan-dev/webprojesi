@@ -25,3 +25,1008 @@ Sınırlar: Araç bilgileri önceden belirlenmiş seçeneklerden veya kullanıc�
 Beklenen çıktı: Araç ekleme, listeleme, düzenleme ve silme özelliklerine sahip kişisel garaj web sitesi.
 Ve bu cevabı nasıl kullandım:Bu projeyi seçerken günlük hayatta otomobillere ilgi duyan kişilerin beğendikleri veya sahip oldukları araçları tek bir yerde düzenli şekilde takip edebilmelerini düşündüm. HTML, CSS ve JavaScript kullanarak kullanıcıların araç ekleyebildiği, düzenleyebildiği, silebildiği ve favorilerine kaydedebildiği bir web sitesi hazırlamayı planladım.
 Verileri saklamak için LocalStorage kullanacağım. Böylece öğrendiğim yazılım dillerini uygulayarak kullanışlı ve kolay erişilebilir bir proje geliştirebileceğim.
+bu 10  aralık persembe 
+
+WhatsApp Audio 2026-12-10 at 10.12.40.mp4
+MP4
+burda ne demek istiyo adım adım anlat bunu yaptır
+
+Ses dosyasını inceleyip adımları çıkarıyor.
+Dosyayı inceleyeyim, önce nasıl okunacağına bakıyorum.
+
+Ses kaydını (5 dakika 25 saniyelik bir WhatsApp ses mesajı) açabildim ama içeriğini duyamıyorum. Burada ses dosyalarını yazıya çeviren bir araç yok. Kurmayı da deneyemem, çünkü konuşma tanıma modelleri için gereken sitelere erişimim kapalı. Ne dendiğini tahmin edip uydurmak da istemem, çünkü yanlış bir şeyi adım adım yaptırmış olurum.
+
+Şunlardan biri işe yarar:
+
+Yazıya çevirip yapıştır: WhatsApp’ta ses mesajına uzun basıp “Transkripsiyon” seçeneğini kullanabilirsin (iPhone’da ve güncel Android’de var). Çıkan metni buraya yapıştır.
+Kendi cümlelerinle anlat: Ne istediğini yazarsan buradan devam ederiz. Kısa bir özet bile yeter.
+Mesaj bir ödev ya da proje talimatıysa: Talimatı yazıyla gönder ya da ekran görüntüsü at, ben okuyabilirim.
+Metin elime geçince önce ne denildiğini sade bir dille açıklarım. Sonra yapılacakları sırayla çıkarır, istersen kodunu da birlikte yazarız.
+
+ses kaydını nasıl yazıya dökebilşiirm
+
+Ses kaydını yazıya dökmenin birkaç yolu var, hangisi sende çalışırsa:
+
+1. WhatsApp’ın kendi özelliği (en kolayı)
+
+Ayarlar → Sohbetler → Sesli mesaj metinleri bölümünü aç ve Türkçe’yi seç.
+Sonra sohbette ses mesajına uzun bas ve Metne dönüştür’e dokun.
+Türkçe seçeneği telefonunda ya da WhatsApp sürümünde yoksa bu yol çalışmaz. O zaman diğerlerini dene.
+2. Telefonun kendi kayıt uygulaması
+Bu dosyanın üstverisi iPhone’daki Sesler Notları (Voice Memos) uygulamasıyla kaydedildiğini gösteriyor. Kayıt sende ya da gönderen kişide hâlâ duruyorsa, iOS’te kaydı açıp “…” menüsünden Transkripsiyonu göster diyebilirsin. Türkçe desteği iOS sürümüne ve diline göre değişebilir.
+
+3. Google Dokümanlar ile sesle yazma (bilgisayardan)
+
+Yeni bir Google Dokümanı aç.
+Araçlar → Sesle yazma’yı seç, dili Türkçe yap.
+Ses kaydını bilgisayarda çal, mikrofonun duyabileceği şekilde hoparlörü yaklaştır.
+Gürültü olmayan bir ortamda iyi çalışır, ama kayıt boyunca başında beklemen gerekir.
+4. Yapay zekâ ya da çeviri araçlarına yükleme
+Ses dosyasını yükleyip yazıya çevirebilen bazı uygulamalar ve siteler var. Bunlarda dosya boyutu ve Türkçe desteği hizmete göre değişir. Gizli bir içerik varsa kaydı yabancı sitelere yüklemeden önce bir düşün.
+
+Metni aldıktan sonra buraya yapıştır. Ne denildiğini adım adım açıklayıp yapılacakları birlikte çıkarırız.
+
+transkripsiyon yok
+
+Sorun değil, bu seçenek her telefonda ya da dilde çıkmıyor. Başka yollar:
+
+1. Bilgisayarda Google Dokümanlar (en güvenilir)
+
+docs.google.com’da yeni bir belge aç (Chrome ile).
+Araçlar → Sesle yazma → dili Türkçe seç.
+Ses kaydını telefondan yüksek sesle çal, telefonu bilgisayarın mikrofonuna yaklaştır.
+5 dakikalık kayıt boyunca ortam sessiz olsun, yoksa yanlış yazar.
+2. İki telefonla
+
+Bir telefonda ses kaydını çal.
+Diğer telefonda Not uygulamasını aç ve klavyedeki mikrofon simgesine bas (sesle yazma). Dili Türkçe yap.
+İlk telefonu mikrofona yaklaştır.
+3. Kaydı sen dinleyip anlat
+Kayıt 5 dakika, uzun sayılmaz. Dinleyip aklında kalanları yaz. Tam cümle olması gerekmiyor, “şunu yap, şunu ekle, şu tarihe kadar” gibi notlar yeter. Ben bunları düzenleyip adım adım açıklarım.
+
+4. Gönderene sor
+Kaydı sana biri attıysa, ne istediğini kısaca yazıyla yazmasını isteyebilirsin.
+
+Hangisini yaparsan yap, çıkan metni buraya yapıştır. Yazı biraz bozuk çıksa da sorun olmaz, ben toparlarım.
+
+git i pc yi yükle vies kodda git hup hesabı baglayacaz bundan sonra failden yeni b
+
+Mesajın sonu kesilmiş (“failden yeni b…” diye bitiyor), ama başı anlaşılıyor: bilgisayara Git ve VS Code kurulacak, sonra VS Code’a GitHub hesabı bağlanacak. Bunları sırayla yapalım. Windows varsayıyorum, Mac ise söyle.
+
+1. Git’i kur
+
+git-scm.com/download/win adresinden indir.
+Kurulumda her ekranda Next diyerek ilerleyebilirsin, varsayılan ayarlar yeterli.
+Bitince Başlat menüsünden Git Bash ya da komut istemini açıp git --version yaz. Sürüm numarası çıkıyorsa kurulum tamam.
+2. VS Code’u kur
+
+code.visualstudio.com adresinden indir ve kur.
+Kurulumda “PATH’e ekle” seçeneği işaretli kalsın.
+3. Git’e kim olduğunu söyle
+Terminalde (Git Bash ya da VS Code içindeki terminal) şunları yaz, kendi bilgilerinle:
+
+git config --global user.name "Adın Soyadın"
+git config --global user.email "github-e-postan@ornek.com"
+E-posta, GitHub hesabındakiyle aynı olsun.
+
+4. VS Code’a GitHub hesabını bağla
+
+VS Code’da sol alttaki hesap simgesine (insan resmi) tıkla.
+Sign in with GitHub to use GitHub Pull Requests… ya da Backup and Sync gibi bir seçenek çıkar, GitHub olanı seç.
+Tarayıcı açılır, GitHub’da giriş yapıp Authorize de.
+VS Code’a dönmek için tarayıcıdaki izin penceresini onayla.
+5. Projeyi bilgisayara indir (clone)
+
+GitHub’da projenin sayfasında yeşil Code düğmesine bas, HTTPS bağlantısını kopyala.
+VS Code’da Ctrl+Shift+P → Git: Clone yaz → bağlantıyı yapıştır → bir klasör seç.
+“Open” diyerek projeyi aç.
+Buraya kadar bitince “dosyadan yeni b…” kısmına geçeriz. Büyük ihtimalle yeni bir branch (dal) ya da yeni bir dosya açmaktan söz ediliyor. Mesajın devamı neydi? Kayıttaki cümleyi tam yazarsan oradan devam edelim.
+
+benım projem ise kişisel arac garajım git i pc yi yükle vies kodda git hup hesabı baglayacaz bundan sonra failden yeni bir dosya ac ve üzerinde ne degısıklık yapılacaksa 1.web sayfasına arama filtresi ekle ve sıralama gibi filtreleme seçnegi ekşleyeceksin  bunlar olurken 4 tane işhu olusturacaksın işhu yaptıgımız gorevler.sonra bunu mevcut bir brancle etkinleştirecez bu özellikleri kodlara eklegit hupa push ekledık sonra convit atacaz
+
+Kayıtta istenen şey şu: Kişisel Araç Garajım projesine arama filtresi ve sıralama ekleyeceksin. Bunu GitHub’daki işleri (issue) ve branch ile düzenli şekilde yapacaksın. Sıra şöyle:
+
+Hazırlık (daha önce konuştuklarımız)
+Git ve VS Code kurulu, GitHub hesabı VS Code’a bağlı, proje bilgisayara clone edilmiş olmalı.
+
+1. GitHub’da 4 issue oluştur
+Issue, “yapılacak görev” kaydıdır. GitHub’da projenin sayfasında Issues → New issue de. Dört tane aç, örneğin:
+
+Arama kutusu ekle (araç adına/markasına göre arama)
+Sıralama seçeneği ekle (ör. marka A-Z, yıl eski-yeni)
+Filtreleme seçeneği ekle (ör. marka ya da yakıt türüne göre)
+Arama, sıralama ve filtre arayüzünü düzenle (CSS)
+Hocanın tam olarak hangi dört görevi istediği kayıtta geçiyorsa onları kullan. Yukarıdakiler benim önerim.
+
+2. Yeni branch aç
+Branch, ana kodu bozmadan değişiklik yaptığın ayrı bir dal.
+VS Code’da terminali aç (Ctrl+ö ya da Terminal → New Terminal), yaz:
+
+git checkout -b arama-filtre-ozellikleri
+Sol alttaki yazıda branch adının değiştiğini görürsün.
+
+3. Kodu yaz
+index.html: Arama kutusu (<input>) ve sıralama için <select> ekle.
+script.js: Araç listesini ekrana basan fonksiyonu arama metnine ve seçilen sıralamaya göre filtreleyip sıralayacak şekilde güncelle.
+style.css: Yeni elemanları düzenle.
+Burada yardımcı olabilirim. index.html ve script.js dosyalarını buraya yapıştırırsan, mevcut yapına uygun kodu yazarım.
+
+4. Commit at
+Commit, değişikliklerin kayıt altına alınmasıdır. Her görev bittiğinde commit atmak iyi olur:
+
+git add .
+git commit -m "Arama filtresi eklendi"
+Commit mesajına issue numarasını yazarsan (ör. #1), GitHub o issue ile ilişkilendirir.
+
+5. GitHub’a push et
+Branch’i ilk kez gönderirken:
+
+git push -u origin arama-filtre-ozellikleri
+6. Branch’i ana koda birleştir
+GitHub’da projenin sayfasına git, Compare & pull request düğmesine bas, Create pull request de. Hocan “mevcut branch ile etkinleştirecez” demiş; bu, değişiklikleri ana branch’e (main) merge etmek demek olabilir. Pull request’te Merge ile birleştirebilirsin.
+
+Not: Kayıttaki “önce push, sonra commit” sırası karışık geliyor. Normalde sıra commit → push olur, çünkü push ancak commit edilmiş değişiklikleri gönderir. Hocanın tam olarak ne dediğinden emin değilsen ona sorabilirsin, ama yukarıdaki sıra doğrudur.
+
+Sıradaki adım için bana index.html ile script.js içeriğini gönder, kodu birlikte yazalım.
+
+bunları bana adım adım görsel olarak anlatır mısın
+
+
+hata verdi
+
+“Unable to create issue” hatası GitHub’da birkaç farklı nedenle çıkabiliyor. En olası olandan başlayarak dene:
+
+1. Repoda Issues kapalı olabilir (en sık neden)
+Projeyi başka bir repodan fork’ladıysan (hocanın şablonundan “Fork” ile kopyaladıysan) GitHub, fork’larda Issues’ı varsayılan olarak kapatır.
+
+Reponun sayfasında üstteki Settings sekmesine gir.
+General sayfasını aşağı kaydır, Features bölümünde Issues kutusunu işaretle.
+Üst menüde Issues sekmesi görünmeye başlar. Sonra issue açmayı tekrar dene.
+Repo senin hesabında değilse ya da Settings sekmesini göremiyorsan, bu repoda yönetici yetkin yok demektir. Kendi hesabında yeni bir repo oluşturup projeyi oraya yüklemen gerekir.
+
+2. Oturum ya da sayfa sorunu
+
+Sayfayı yenile (F5) ve başlığı, açıklamayı tekrar yazıp Submit new issue de.
+Olmazsa GitHub’dan çıkış yapıp yeniden giriş yap.
+Farklı bir tarayıcıda ya da gizli pencerede dene. Eklentiler (reklam engelleyici gibi) bazen formu bozar.
+3. Çok hızlı üst üste denemek
+Art arda birçok kez gönderdiysen GitHub kısa süreliğine engelleyebilir. 5-10 dakika bekleyip tekrar dene.
+
+4. GitHub’da geçici sorun
+githubstatus.com adresine bakabilirsin. Orada kesinti yazıyorsa bekleyip sonra dene.
+
+İlk yolu önce kontrol et. Ekran görüntüsündeki alanlar doğru dolu görünüyor, yani sorun büyük ihtimalle senin yazdıklarında değil. Settings’te Issues kutusuna baktıktan sonra ne gördüğünü yaz, ona göre devam ederiz.
+
+aynı hatayı veriyo
+
+Listing possible causes for a repository problem.
+Hata aynıysa sebep büyük ihtimalle başka bir yerde. Sırayla şunlara bak:
+
+1. GitHub e-postanın doğrulanmış olması gerekir
+GitHub, e-postası doğrulanmamış hesapların issue açmasına izin vermeyebilir.
+
+Sağ üstte profil resmin → Settings → Emails.
+E-postanın yanında “Unverified” yazıyorsa Resend verification email de, mailindeki bağlantıya tıkla.
+Sonra issue açmayı tekrar dene.
+2. Repo arşivlenmiş ya da salt okunur olabilir
+Reponun ana sayfasında üstte “This repository has been archived” yazan bir bant var mı? Varsa issue açılamaz. Settings → General sayfasının en altındaki Unarchive this repository ile açabilirsin (repo senin hesabındaysa).
+
+3. Issues sekmesi yoksa
+Reponun üst menüsünde Issues sekmesi görünmüyorsa Issues kapalı demektir. Settings → General → Features → Issues kutusunu işaretle. Settings sekmesi de yoksa repo senin değil, yönetici yetkin yok.
+
+4. Başlığı ve açıklamayı sade bir şekilde dene
+Alanlara Türkçe karakter ya da özel işaret yazmadan, örneğin başlığa “Arama kutusu”, açıklamaya “Arama ekle” yaz. Bu bir deneme, ama bazen formda geçici bir sorun olabiliyor.
+
+5. Sayfadan değil, doğrudan adresten aç
+Tarayıcı adres çubuğuna şunu yaz:
+github.com/KULLANICI-ADIN/REPO-ADI/issues/new
+Kendi kullanıcı adını ve repo adını yaz.
+
+Bunların hangisinin sebep olduğunu anlamak için iki şey söyle: Repo senin hesabında mı yoksa hocanın şablonundan/başkasından fork mu? Reponun üstünde Issues sekmesi görünüyor mu?
+
+
+bu var
+
+Bu bir ayar menüsü, hatayla ilgisi yok. “Bu görünümü varsayılan yap” anlamına geliyor ve /issues sayfasını açtığında hangi liste görünümünün geleceğini seçiyor. Önemli olan şu: bu menüyü görebiliyorsan Issues sekmesi açık. Yani sorun Issues’ın kapalı olması değil.
+
+Geriye şunlar kalıyor, sırayla dene:
+
+1. E-posta doğrulaması (en olası)
+Sağ üstte profil resmin → Settings → Emails. E-postanın yanında “Unverified” yazıyorsa Resend verification email de ve mailindeki bağlantıya tıkla. Doğruladıktan sonra sayfayı yenileyip issue’yu tekrar aç.
+
+2. Formu sadeleştir
+
+Açıklama kısmını boş bırakıp sadece başlıkla Submit new issue de.
+Olmazsa başlığı kısa ve sade yaz, ör. “Arama kutusu”.
+3. Farklı ortamda dene
+
+Gizli pencerede (Ctrl+Shift+N) GitHub’a girip dene. Reklam engelleyici gibi eklentiler formu bozabilir.
+Başka bir tarayıcıda ya da telefonda GitHub uygulamasından dene.
+4. Biraz bekle
+Çok sayıda deneme yaptıysan GitHub geçici olarak engellemiş olabilir. 10-15 dakika sonra tekrar dene. githubstatus.com’dan kesinti olup olmadığına da bakabilirsin.
+
+Hâlâ olmuyorsa şunu söyle: Repo adresi github.com/senin-kullanici-adin/... şeklinde mi, yoksa başka bir kullanıcının ya da okulun hesabı altında mı? Repo başkasınınsa issue açma izni olmayabilir. O durumda kendi hesabında bir repo açıp projeyi oraya yüklemek gerekir.
+
+
+Çıkış yapma ekranına gelmişsin, devam edebilirsin. Hesabında (zeynepturan-dev) Sign out düğmesine bas. Sonra şunları yap:
+
+GitHub’a yeniden giriş yap.
+Repo sayfana git ve Issues → New issue ile issue’yu yeniden oluştur. Bu sefer önce sadece başlığı yaz (ör. “Arama kutusu”), açıklamayı boş bırakıp Submit new issue de.
+Bu çalışırsa kalan üç issue’yu da aynı şekilde aç, açıklamayı sonradan ekleyebilirsin.
+Yine aynı hatayı verirse şu iki şeyi kontrol et, çünkü büyük ihtimalle sebep bunlardan biri:
+
+E-posta doğrulaması: Profil resmin → Settings → Emails. E-postanın yanında “Unverified” yazıyorsa Resend verification email de ve mailindeki bağlantıya tıkla.
+Repo kimin hesabında: Repo adresi github.com/zeynepturan-dev/... ile başlıyorsa repo senin. Başka bir kullanıcı adıyla başlıyorsa o reponun sahibi sen değilsin, issue açma iznin olmayabilir.
+Yeniden giriş yaptıktan sonra ne olduğunu yaz, hata sürerse bir sonraki adıma bakarız.
+
+aynı hata veriyo
+
+Sorun senin yazdıklarında ya da tarayıcıda değil gibi görünüyor, o yüzden tahmin yürütmek yerine tek tek eleyelim.
+
+1. Repo kimin?
+Repo sayfasını aç, adres çubuğundaki adresi bana yaz (ya da ekran görüntüsünü at). github.com/zeynepturan-dev/... ile başlıyorsa repo senin. Başka bir kullanıcı ya da okul hesabıyla başlıyorsa issue açma iznin olmayabilir.
+
+2. E-posta doğrulandı mı?
+Profil resmin → Settings → Emails. Orada e-postanın yanında “Unverified” yazıyor mu? Yazıyorsa doğrulamadan issue açamazsın.
+
+3. Hesap sorunu mu repo sorunu mu, bunu test et
+Kendi hesabında geçici bir test repo aç:
+
+Sağ üstte + → New repository → ad olarak test yaz → Create repository.
+Bu repoda Issues → New issue ile bir issue açmayı dene.
+Burada da aynı hatayı alırsan sorun hesabında demektir. GitHub yeni hesaplarda bazen spam önlemi olarak issue açmayı kısıtlıyor. Bu durumda support.github.com üzerinden destek talebi açman gerekir, sonucu hemen alamayabilirsin. Test repoda çalışırsa sorun asıl repodadır ve ayarlarına bakarız.
+
+4. Zaman kısıtlıysa
+Issue açılamazsa görevleri başka yerde yazılı tutabilirsin: örneğin repoya GOREVLER.md dosyası ekleyip 4 görevi orada listelemek, ya da issue’ları sonra açmak. Ama hocanın özellikle issue istediğini düşünürsen bunu hocana da söylemek iyi olur. Önce 1-3'ü kontrol edelim.
+
+Bana repo adresini ve e-postanın doğrulanıp doğrulanmadığını yaz, oradan devam edelim.
+
+
+ne yapmam gerekiyor
+
+Ekran görüntüsünde iki önemli şey var.
+
+1. Hata büyük ihtimalle sayfa çevirisinden geliyor
+Sağ üstte tarayıcının “Şu dile çevir: Türkçe” penceresi açık. GitHub sayfası çevrilirken form düzgün çalışmayabiliyor, “Unable to create issue” hatası bu yüzden olabilir. Şunu dene:
+
+Çeviri penceresini kapat.
+Adres çubuğunun sağındaki çeviri simgesine tıkla, Orijinali göster’i seç.
+Sayfayı yenile (F5), sonra New issue ile issue’yu yeniden aç.
+Çeviri sorunu çözmezse gizli pencerede (Ctrl+Shift+N) GitHub’a girip dene.
+
+2. Zaten bir issue’n var
+Reponun (zeynepturan-dev/webprojesi) Issues sekmesi açık ve 4 issue görünüyor. #5 arabanın markasına göre favori filtreleme bu ödevin filtreleme görevine uyuyor, yeniden açmana gerek yok. Diğerleri (#1 readme, #2 ai.log.md, #3 prototip) eski görevler gibi duruyor.
+
+Hocanın 4 issue’yu yeni özellikler için mi, yoksa bu liste dahil mi istediğini bilmiyorum. İstenen yeni özellikler için şöyle bir dağılım yapabilirsin:
+
+Arama kutusu ekle (açılamayan issue)
+Sıralama seçeneği ekle
+Markaya göre filtreleme (zaten #5)
+Arama/sıralama arayüzünü düzenle (CSS)
+Bu durumda sadece 3 yeni issue açman yeter. Hoca 4 yeni tane istiyorsa dördüncü olarak farklı bir görev ekleyebilirsin.
+
+Bir de kontrol et: Bu repo webprojesi adında. Araç garajı projen bu repoda mı? Başka bir repodaysa issue’ları o repoda açman gerekir.
+
+Çeviriyi kapatınca issue açılıyor mu, yaz.
+
+branch nasıl açacam adım adım anlat
+
+1
+2
+3
+4
+5
+Projeyi VS Code'da aç
+VS Code'da File (Dosya) → Open Folder (Klasör Aç) de ve proje klasörünü seç. Sol tarafta index.html, style.css, script.js dosyalarını görmelisin. Proje GitHub'dan indirildiyse (clone) doğru klasörü açtığından emin ol.
+Fare ile yapmak istersen terminal yerine şunu da kullanabilirsin: VS Code’un sol alt köşesindeki branch adına (main) tıkla, üstte açılan listeden Create new branch... seç, adı yaz ve Enter’a bas.
+
+Terminalde git pull ya da git checkout komutu hata verirse mesajı buraya yapıştır, ona göre bakarız. Branch açıldıktan sonra index.html ve script.js dosyalarını gönderirsen arama ve sıralama kodunu yazalım.
+
+
+terminal nerde
+
+Terminal zaten açık. Ekranın altındaki Terminal sekmesinde, PS C:\Users\ASUS\Desktop\kişisel araç garajı> yazan siyah alan. Oraya fare ile bir kez tıkla, sonra yazmaya başla.
+
+İlk olarak şunu yaz ve Enter’a bas:
+
+git status
+Çıkan sonuca göre devam ediyoruz:
+
+A) On branch main gibi bir şey yazarsa
+Klasör zaten Git projesi. Sonraki komutla branch’i aç:
+
+git checkout -b arama-filtre-ozellikleri
+B) fatal: not a git repository yazarsa
+Klasör henüz GitHub’a bağlı değil, bu da muhtemel çünkü sol taraftaki Explorer’da sadece index.html, script.js, style.css var. O zaman şunları sırayla yaz:
+
+git init
+git branch -M main
+git remote add origin https://github.com/zeynepturan-dev/webprojesi.git
+git pull origin main --allow-unrelated-histories
+Repo adresinin doğru olduğunu GitHub’da repo sayfasındaki yeşil Code düğmesinden kontrol et. Sonra branch’i aç:
+
+git checkout -b arama-filtre-ozellikleri
+C) git is not recognized yazarsa
+Git kurulu değil ya da VS Code’u kurulumdan sonra yeniden açmadın. VS Code’u kapatıp açmayı dene, olmazsa Git’i yeniden kur.
+
+git status çıktısını buraya yazarsan ya da ekran görüntüsünü atarsan, hangi durumda olduğumuzu görüp sonraki adıma geçeriz.
+
+
+bu cıktı
+
+Güzel haber, klasör zaten bir Git projesi. On branch master ana dalın adı master demek (main değil), sorun değil. working tree clean de kaydedilmemiş bir değişikliğin olmadığını gösteriyor.
+
+Sırayla şunları yap:
+
+1. GitHub’a bağlı mı kontrol et
+
+git remote -v
+origin https://github.com/zeynepturan-dev/... gibi satırlar çıkarsa proje GitHub’a bağlı, 2. adıma geç.
+Hiçbir şey çıkmazsa bağlı değil. Bu durumda şunu yaz (adresi repo sayfasındaki yeşil Code düğmesinden kontrol et):
+git remote add origin https://github.com/zeynepturan-dev/webprojesi.git
+2. Yeni branch’i aç
+
+git checkout -b arama-filtre-ozellikleri
+Çıktıda Switched to a new branch 'arama-filtre-ozellikleri' yazmalı. VS Code’un sol alt köşesinde de bu isim görünür.
+
+3. Doğrula
+
+git status
+İlk satırda On branch arama-filtre-ozellikleri yazıyorsa hazırsın.
+
+git remote -v çıktısını ve 2. adımın sonucunu buraya yaz. Branch açılınca index.html ve script.js dosyalarını gönderirsen arama ve sıralama kodunu yazmaya geçeriz.
+
+git remote-v mi yazacam
+
+Evet, ama remote ile -v arasında bir boşluk olmalı:
+
+git remote -v
+Terminale tıkla, bunu yaz ve Enter’a bas.
+
+İki sonuçtan biri çıkar:
+
+origin https://github.com/... satırları çıkarsa: Proje GitHub’a bağlı demektir. Doğrudan git checkout -b arama-filtre-ozellikleri komutuna geçebilirsin.
+Hiçbir şey çıkmazsa: Proje GitHub’a bağlı değil demektir. O zaman şunu yaz:
+git remote add origin https://github.com/zeynepturan-dev/webprojesi.git
+Çıkan sonucu buraya yaz, devam edelim.
+
+
+bu çıktı
+
+Çıktı boş, yani proje henüz GitHub’a bağlı değil. Bağlamamız gerekiyor.
+
+1. Önce doğru repo adresini bul
+Tarayıcıda araç garajı projesinin GitHub repo sayfasına git. Önceki ekran görüntüsünde zeynepturan-dev/webprojesi vardı, ama araç garajı projesi başka bir repoda olabilir. Yeşil Code düğmesine bas, HTTPS sekmesindeki adresi kopyala (https://github.com/...git şeklinde).
+
+2. Terminale yaz (adresi kendininkiyle değiştir)
+
+git remote add origin https://github.com/zeynepturan-dev/webprojesi.git
+3. Bağlantıyı kontrol et
+
+git remote -v
+Artık origin ile başlayan iki satır görmelisin.
+
+4. GitHub’daki dalları getir
+
+git fetch origin
+git branch -r
+İkinci komut GitHub’daki dalların adını listeler (örneğin origin/main). Bu listeyi bana yaz.
+
+Bunu soruyorum çünkü bilgisayarındaki dal master, GitHub’daki ise main olabilir ve iki taraftaki geçmiş birbirinden farklıysa sonradan pull request açarken sorun çıkar. Listeyi görünce bunu doğru şekilde birleştirmeyi gösteririm. Branch’i bu adımdan sonra açacağız.
+
+code düğmesi nerde
+
+Yeşil Code düğmesi, reponun ana sayfasında dosya listesinin hemen üstünde, sağ tarafta duruyor. Bulmak için:
+
+Tarayıcıda GitHub’da repona git (örneğin github.com/zeynepturan-dev/webprojesi).
+Sayfanın üstündeki menüde, soldan ilk sekme olan Code sekmesine tıkla. Önceki ekran görüntünde Issues sekmesindeydin, o yüzden düğme görünmüyor.
+Açılan sayfada dosyaların (index.html, script.js...) listesinin üstünde, sağ tarafta yeşil <> Code düğmesi var.
+Düğmeye bas, açılan pencerede HTTPS sekmesini seç ve adresin yanındaki kopyala simgesine tıkla.
+Adresin sonunda .git olmayabilir, sorun değil, aynen kullanabilirsin.
+
+Adres çubuğundan da alabilirsin: repo sayfası açıkken adres çubuğundaki https://github.com/zeynepturan-dev/webprojesi yazısını kopyalayıp sonuna .git ekle.
+
+Ekranda repoda hiç dosya görünmüyorsa (boş repo) ya da araç garajı projesi bu repoda değilse bana söyle, sayfanın ekran görüntüsünü de atabilirsin. Adresi aldıktan sonra terminale şunu yaz:
+
+git remote add origin KOPYALADIĞIN-ADRES
+
+bu cıktı
+
+Adres https://github.com/zeynepturan-dev/webprojesi.git, yani webprojesi reposu. Listede README.md, ai log ve araç garajı dosyalarını da görüyorum, doğru repo bu.
+
+1. Terminale şunu yaz ve Enter’a bas
+
+git remote add origin https://github.com/zeynepturan-dev/webprojesi.git
+Başarılıysa hiçbir şey yazmaz, bu normal.
+
+2. Bağlantıyı kontrol et
+
+git remote -v
+origin ile başlayan iki satır görmelisin.
+
+3. GitHub’daki dalları getir
+
+git fetch origin
+git branch -r
+İkinci komut GitHub’daki dalları listeler (origin/main gibi). Çıkan listeyi buraya yaz.
+
+Bunu görmem gerekiyor çünkü GitHub’daki repoda zaten dosyalar var ve bilgisayardaki master dalının geçmişi onlardan farklı olabilir. Listeyi görünce branch’i açmanın ve sonra pull request’e hazırlanmanın doğru yolunu vereceğim. Branch’i şimdilik açma.
+
+
+Bu  cıktı simdi ne yapcam
+
+Komut başarılı. Hiçbir hata yazmaması bağlantının kurulduğunu gösteriyor (adres alt satıra sarkmış, sorun değil). Şimdi sırayla şunları yaz, her birinden sonra Enter’a bas:
+
+1. Bağlantıyı kontrol et
+
+git remote -v
+origin ile başlayan iki satır görmelisin.
+
+2. GitHub’daki bilgileri getir
+
+git fetch origin
+Bu komut GitHub’ın kullanıcı adı ve şifre/giriş isteyen bir pencere açabilir. Açılırsa tarayıcıdan GitHub hesabınla (zeynepturan-dev) giriş yapıp izin ver.
+
+3. GitHub’daki dalları listele
+
+git branch -r
+origin/main gibi bir liste çıkar.
+
+Üçünün çıktısını buraya yaz ya da ekran görüntüsünü at. Branch’i bundan sonra, listeye bakıp doğru şekilde açacağız.
+
+
+bu cıktı simdi ne yapacama
+
+git fetch çalıştı, bağlantı başarılı. GitHub’da zaten üç dal var:
+
+main: ana dal
+features/car-filtrele
+5-arabanın-markasına-göre-favori-filtreleme (issue #5 için açılmış)
+Bilgisayarındaki dal ise master, yani GitHub’daki main ile ayrı bir geçmişi olabilir. Branch’i açmadan önce iki tarafın aynı projeyi içerip içermediğine bakalım. Terminale sırayla yaz:
+
+git log --oneline -5
+git log --oneline -5 origin/main
+git diff --stat master origin/main
+İlki bilgisayardaki son commit’leri gösterir.
+İkincisi GitHub’daki main dalının son commit’lerini gösterir.
+Üçüncüsü iki taraf arasında hangi dosyaların farklı olduğunu listeler.
+Çıktıları buraya yapıştır ya da ekran görüntüsünü at. Buna bakıp en güvenli yolu söyleyeceğim. Büyük ihtimalle yeni branch’i origin/main üzerinden açıp senin dosyalarını oraya taşıyacağız, böylece pull request sorunsuz açılır.
+
+Bir de soru: features/car-filtrele ve 5-arabanın-markasına-göre-favori-filtreleme dallarını sen mi açmıştın, yoksa başka biri mi? Bu dallarda daha önce yaptığın bir filtreleme işi varsa, çalışmayı ona göre planlarız.
+
+bgit log --oneline -5 bunu yazıp enter mi diyim
+
+Evet, yazıp Enter’a bas. Başındaki b harfi fazla görünüyor, komut şöyle olmalı (git ile log arasında, log ile --oneline arasında ve --oneline ile -5 arasında boşluk var):
+
+git log --oneline -5
+Çıktı birkaç satır olur, her satırda bir commit kodu ve mesajı yazar.
+
+Ekranın altında : ya da (END) yazan bir görünüm açılırsa takılmadın, Git sonucu sayfa sayfa gösteriyor. Klavyeden q tuşuna bas, normal terminale döner.
+
+Sonra diğer iki komutu da aynı şekilde çalıştır:
+
+git log --oneline -5 origin/main
+git diff --stat master origin/main
+Üçünün çıktısını buraya yaz ya da ekran görüntüsünü at.
+
+
+boyle oldu simdi
+
+Çıktı iyi haber. git diff --stat iki taraf arasındaki farkı gösteriyor ve yalnızca 3 dosya listeleniyor: README.md, ai_log_md ve files.zip. Bunlar GitHub’daki main dalında olup bilgisayarında olmayan dosyalar. Senin kod dosyaların (index.html, script.js, style.css) iki tarafta da aynı, yani kod kaybı ya da çakışma riski yok. Commit geçmişi de ortak görünüyor.
+
+En temiz yol, yeni branch’i doğrudan GitHub’daki main dalından açmak. Böylece dosyaların güncel olur ve pull request sorunsuz açılır. Terminale şunu yaz:
+
+git checkout --no-track -b arama-filtre-ozellikleri origin/main
+Başarılı olursa şu yazar:
+
+Switched to a new branch 'arama-filtre-ozellikleri'
+Sonra doğrula:
+
+git status
+İlk satırda On branch arama-filtre-ozellikleri yazmalı. VS Code’un sol alt köşesinde de bu isim görünür. Sol taraftaki Explorer’a README.md, ai_log_md ve files.zip da eklenmiş olacak, bu normal.
+
+Bir hata mesajı çıkarsa (ör. “Your local changes would be overwritten”) ekran görüntüsünü at, ona göre bakarız.
+
+Branch hazır olunca index.html ve script.js dosyalarının içeriğini buraya yapıştır. Arama kutusu ve sıralama kodunu mevcut yapına göre yazalım. index.html uzun olabilir, VS Code’da dosyayı açıp Ctrl+A, Ctrl+C ile kopyalayıp yapıştırman yeterli.
+
+
+simdi ne yapacam
+
+Writing the code files after creating the branch.
+Branch hazır, On branch arama-filtre-ozellikleri yazıyor. Artık arama kutusu ve sıralama kodunu yazma sırası geldi, ama dosyalarını göremiyorum, bu yüzden senden almam gerekiyor.
+
+1. Dosyaları buraya yapıştır
+
+VS Code’da soldan script.js dosyasına tıkla, kodun içine bir kez tıkla, Ctrl+A (hepsini seç), Ctrl+C (kopyala) yap ve bu sohbete yapıştır.
+Aynısını index.html için de yap. Uzunsa iki ayrı mesajla gönderebilirsin.
+style.css şimdilik gerekmez. Ekran görüntündeki index.html’de <style> etiketi içinde stiller de vardı, onları da yapıştırdığında görürüm.
+
+2. Bu sırada GitHub’da issue’ları aç
+Çeviriyi kapatınca issue açılıyordu. Önce deneyip hangisinin çalıştığını yaz, ben de kodu hazırlayayım. Açılacak issue’lar, daha önce konuştuğumuz gibi:
+
+Arama kutusu ekle (araç adına/markasına göre arama)
+Sıralama seçeneği ekle
+Filtreleme seçeneği ekle (zaten #5 arabanın markasına göre favori filtreleme var, onu kullanabilirsin)
+Arama/sıralama arayüzünü düzenle (CSS)
+Dosyaları gönderince arama ve sıralamayı mevcut kodunun yapısına uygun yazacağım. Böylece ekranda nasıl çalıştığını da test edebilirsin.
+
+
+bak böyle suan
+
+Her şey yolunda görünüyor. Explorer’da README.md, ai_log_md ve files.zip dosyaları da geldi, yani branch GitHub’daki güncel main’den açıldı. Sağdaki Chat paneli VS Code’un kendi yapay zekâ paneli, şimdilik işimiz yok, kapatabilirsin (sağ üstteki X).
+
+Kodu yazabilmem için dosyaların içeriğini görmem lazım, ekran görüntüsünden okuyamıyorum. Şöyle yap:
+
+Soldaki listeden script.js dosyasına tıkla.
+Açılan kodun içine bir kez tıkla, Ctrl+A (hepsini seç) sonra Ctrl+C (kopyala) yap.
+Buraya gelip mesaj kutusuna Ctrl+V ile yapıştır ve gönder.
+Aynısını index.html için de yap.
+index.html çok uzunsa (ekran görüntüsünde kod kaydırma çubuğu çok küçük, uzun bir dosya) sohbet kutusu kabul etmeyebilir. O zaman iki parçaya böl: önce 1. satırdan </style> etiketine kadar olan kısmı, sonra kalanını gönder. Ya da dosyayı doğrudan buraya sürükleyip bırakabilirsin (ataç simgesiyle dosya yükleme).
+
+Önce script.js yeterli, onu görünce hangi kısmı ayrıca görmem gerektiğini söylerim.
+
+bu ne işe yaracayk
+
+Kopyalayıp bana göndermenin amacı şu: sen “arama kutusu ve sıralama ekle” diyorsun, ama kodunun nasıl yazıldığını görmeden ona uyan kodu yazamam.
+
+script.js içinde araçların nerede tutulduğunu (liste, localStorage), ekrana nasıl basıldığını ve fonksiyonlarının adlarını görmem gerekiyor. Arama ve sıralama bu mevcut yapıya bağlanacağı için dosyayı görmeden yazarsam yanlış isimler kullanır ve kod çalışmaz.
+
+Görünce şunları yapacağım:
+
+index.html’e arama kutusunu ve sıralama menüsünü eklemen için hazır kod vereceğim.
+script.js’e aramayı ve sıralamayı yapan fonksiyonları, mevcut listene bağlı şekilde yazacağım.
+Nereye yapıştıracağını satır satır göstereceğim.
+Sonra sen sayfayı açıp denersin, çalışırsa commit atıp GitHub’a gönderiyoruz.
+
+Önce sadece script.js dosyasını gönder, o yeterli. Kodu kopyalayıp yapıştırmak olmazsa dosyayı sohbete ataç simgesiyle yükleyebilirsin.
+
+simdi nerden ne atacam anlamdım
+
+Çok basit, şu adımları sırayla yap:
+
+1. script.js dosyasını aç
+VS Code’un sol tarafında dosya listesi var. Oradaki script.js yazısına fare ile bir kez tıkla. Ortada kod açılır.
+
+2. Kodun hepsini kopyala
+
+Açılan kodun içine bir kez tıkla.
+Klavyede Ctrl tuşuna basılı tutup A’ya bas (hepsi seçilir).
+Sonra Ctrl basılı tutup C’ye bas (kopyalanır).
+3. Bu sohbete yapıştır
+
+Tarayıcıda bu sohbet sekmesine geç (Claude’un olduğu sekme).
+Alttaki mesaj yazma kutusuna tıkla.
+Ctrl basılı tutup V’ye bas (yapıştırılır).
+Gönder düğmesine bas.
+Bu kadar. Yapıştırdığın yazı çok uzun olabilir, sorun değil.
+
+Yapıştırma çalışmazsa alternatif: mesaj kutusunun yanındaki ataç (+) simgesine tıkla, bilgisayardan C:\Users\ASUS\Desktop\kişisel araç garajı klasörüne gidip script.js dosyasını seç.
+
+Gönderdiğinde ben içine bakıp ne yazacağımı söylerim, sen sadece yapıştırıp göndermen yeterli.
+
+
+// ---------- Değişkenler ---------- const ANAHTAR_ARAC = "garajAraclar"; const ANAHTAR_KULLANICI = "garajKullanici"; let araclar = JSON.parse(localStorage.getItem(ANAHTAR_ARAC)) || []; let aktifFiltre = "tumu"; const girisEkrani = document.getElementById("girisEkrani"); const uygulama = d
+
+YAPIŞTIRILAN
+script.js dosyanı inceledim. Arama zaten var (marka ve modele göre), favori filtresi de var. Eksik olan sıralama. Aramayı da yıl ve yakıt türünü kapsayacak şekilde geliştireceğiz, böylece “arama” issue’su için de gerçek bir değişiklik olur.
+
+Önce index.html, sonra script.js düzenle, çünkü script.js sıralama menüsünü arıyor.
+
+1. index.html: sıralama menüsünü ekle
+Ctrl+F ile id="arama" yaz, o arama kutusunu bul. Hemen altına şunu yapıştır:
+
+html
+<select id="siralama" aria-label="Sıralama">
+  <option value="varsayilan">Sıralama: Eklenme sırası</option>
+  <option value="marka-az">Marka A-Z</option>
+  <option value="marka-za">Marka Z-A</option>
+  <option value="yil-yeni">Model yılı: Yeniden eskiye</option>
+  <option value="yil-eski">Model yılı: Eskiden yeniye</option>
+</select>
+2. script.js: üç küçük değişiklik
+a) const arama = document.getElementById("arama"); satırını bul, altına ekle:
+
+js
+const siralama = document.getElementById("siralama");
+b) listele() fonksiyonunda şu satırı bul:
+
+js
+const metin = (a.marka + " " + a.model).toLowerCase();
+Bununla değiştir (arama artık yıl ve yakıta da bakar):
+
+js
+const metin = (a.marka + " " + a.model + " " + a.yil + " " + a.yakit).toLowerCase();
+c) Aynı fonksiyonda aracListesi.innerHTML = ""; satırının hemen üstüne ekle:
+
+js
+  gosterilecek.sort(function (a, b) {
+    switch (siralama.value) {
+      case "marka-az": return (a.marka + a.model).localeCompare(b.marka + b.model, "tr");
+      case "marka-za": return (b.marka + b.model).localeCompare(a.marka + a.model, "tr");
+      case "yil-yeni": return b.yil - a.yil;
+      case "yil-eski": return a.yil - b.yil;
+      default: return a.id - b.id;
+    }
+  });
+d) En altta arama.addEventListener("input", listele); satırının altına ekle:
+
+js
+siralama.addEventListener("change", listele);
+3. Dene
+Dosyaları kaydet (Ctrl+S), sonra index.html dosyasını tarayıcıda aç. Birkaç araç ekleyip menüden sıralamayı değiştir. Aramaya “dizel” ya da “2018” yazınca da sonuçlar gelmeli. Bir hata görürsen F12 ile konsolu açıp kırmızı mesajı bana yaz.
+
+4. Commit at
+Çalıştığını görünce, issue numaralarını bilmediğim için #X yerine kendi numaranı yaz:
+
+git add .
+git commit -m "Arama ve sıralama özellikleri eklendi"
+Sonraki adım: 4 issue’yu açmak ve görevlerin arayüzünü (style.css) düzenlemek. Sıralama menüsü şimdilik stilsiz görünecek. Önce bu kodu dene, sonucu yaz.
+
+
+nereye yazım
+
+Şu an CSS bölümündesin. Ekrandaki 76. satır (#arama{max-width:240px}) stil kodu, <select> oraya yazılmaz.
+
+Aranacak yer arama kutusunun HTML’i. Şöyle bul:
+
+Arama kutusuna arama yerine id="arama" yaz (tırnaklarla birlikte). Böylece CSS satırı eşleşmez, sadece HTML’deki kutu bulunur.
+Bulunan satır <input ile başlayan bir satır olmalı ve dosyanın altlarında, <body> bölümünde çıkar. Şuna benzer görünür:
+html
+<input type="search" id="arama" placeholder="...">
+O satırın sonunda (kapanan > işaretinden sonra) Enter’a bas, boş yeni satıra gel ve şunu yapıştır:
+html
+<select id="siralama" aria-label="Sıralama">
+  <option value="varsayilan">Sıralama: Eklenme sırası</option>
+  <option value="marka-az">Marka A-Z</option>
+  <option value="marka-za">Marka Z-A</option>
+  <option value="yil-yeni">Model yılı: Yeniden eskiye</option>
+  <option value="yil-eski">Model yılı: Eskiden yeniye</option>
+</select>
+Arama kutusunun <input ...> etiketi birden fazla satıra yayılmışsa, etiket > ile bitene kadar olan kısmı geç, ondan sonra yapıştır.
+
+Bu arada ekranda 76. satırdasın, oraya küçük bir stil de ekleyebilirsin. #arama{max-width:240px} satırının altına yeni bir satır aç ve şunu yaz:
+
+css
+#siralama{max-width:240px}
+Bu, menünün arama kutusu gibi aynı genişlikte görünmesini sağlar.
+
+Arama kutusunun satırını bulamazsan ya da emin değilsen, id="arama" aramasında çıkan satırın ekran görüntüsünü at, nereye yapıştıracağını göstereyim.
+
+
+Doğru yeri buldun. 179. satırdaki <input ... id="arama" ...> arama kutusu. Yapman gereken:
+
+satırın içine tıkla ve klavyeden End tuşuna bas (imleç satırın sonuna gider).
+Enter’a bas, boş bir satır açılır.
+Şunu yapıştır:
+html
+<select id="siralama" aria-label="Sıralama">
+  <option value="varsayilan">Sıralama: Eklenme sırası</option>
+  <option value="marka-az">Marka A-Z</option>
+  <option value="marka-za">Marka Z-A</option>
+  <option value="yil-yeni">Model yılı: Yeniden eskiye</option>
+  <option value="yil-eski">Model yılı: Eskiden yeniye</option>
+</select>
+Menü, 180. satırdaki </div>’in üstünde, <input>’un hemen altında olmalı.
+
+Önemli bir şey fark ettim. Ekranda 188. satırda <script> etiketinin altında “Değişkenler” yorum satırı ile başlayan kod var. Yani JavaScript kodu index.html’in içinde de yazılı. Büyük ihtimalle sayfa bu kodu kullanıyor, script.js dosyasını değil. Bu yüzden önceki mesajımdaki JavaScript değişikliklerini (a, b, c, d) index.html içindeki bu kodda yapman gerekiyor:
+
+Ctrl+F ile const arama = document.getElementById("arama"); satırını bul (bu sefer 188. satırın altındaki, <script> içindeki satır). Altına const siralama = document.getElementById("siralama"); ekle.
+const metin = (a.marka + " " + a.model).toLowerCase(); satırını bul, (a.marka + " " + a.model + " " + a.yil + " " + a.yakit).toLowerCase(); ile değiştir.
+aracListesi.innerHTML = ""; satırını bul, hemen üstüne şunu yapıştır:
+js
+  gosterilecek.sort(function (a, b) {
+    switch (siralama.value) {
+      case "marka-az": return (a.marka + a.model).localeCompare(b.marka + b.model, "tr");
+      case "marka-za": return (b.marka + b.model).localeCompare(a.marka + a.model, "tr");
+      case "yil-yeni": return b.yil - a.yil;
+      case "yil-eski": return a.yil - b.yil;
+      default: return a.id - b.id;
+    }
+  });
+arama.addEventListener("input", listele); satırını bul, altına siralama.addEventListener("change", listele); ekle.
+Kaydet (Ctrl+S), sonra index.html’i tarayıcıda aç ve dene. Sıralama menüsü görünüyor mu, seçince liste değişiyor mu? Çalışmazsa tarayıcıda F12 ile Console sekmesindeki kırmızı mesajı bana yaz.
+
+
+suan ne yapacam
+
+Menü doğru yere yapışmış. Satırların başı kesik görünüyor (tion value=...) çünkü ekran sağa kaydırılmış, kod bozuk değil. İstersen satıra tıklayıp Home tuşuna basınca baştan görürsün.
+
+Altta çıkan “Tab to jump” kutusu VS Code’un otomatik öneri balonu. Esc tuşuna basıp kapat, yanlışlıkla Tab’a basıp rastgele kod eklemesin.
+
+Şimdi JavaScript kısmı
+Aşağı kaydırıp <script> içindeki koda geç (yaklaşık 188. satırdan sonrası). Dört değişiklik var, her birini Ctrl+F ile bul:
+
+1. const arama = document.getElementById("arama"); satırını bul. Hemen altına yeni satır olarak ekle:
+
+js
+const siralama = document.getElementById("siralama");
+2. const metin = (a.marka + " " + a.model).toLowerCase(); satırını bul, bununla değiştir:
+
+js
+const metin = (a.marka + " " + a.model + " " + a.yil + " " + a.yakit).toLowerCase();
+3. aracListesi.innerHTML = ""; satırını bul. Hemen üstüne şunu yapıştır:
+
+js
+  gosterilecek.sort(function (a, b) {
+    switch (siralama.value) {
+      case "marka-az": return (a.marka + a.model).localeCompare(b.marka + b.model, "tr");
+      case "marka-za": return (b.marka + b.model).localeCompare(a.marka + a.model, "tr");
+      case "yil-yeni": return b.yil - a.yil;
+      case "yil-eski": return a.yil - b.yil;
+      default: return a.id - b.id;
+    }
+  });
+4. arama.addEventListener("input", listele); satırını bul. Altına ekle:
+
+js
+siralama.addEventListener("change", listele);
+Her aramada birden fazla sonuç çıkabilir (CSS kısmında da arama geçtiği için). Kodun içinde const ya da addEventListener olan satırı seç, <style> içindekini değil.
+
+Bitince
+Ctrl+S ile kaydet, index.html dosyasını tarayıcıda aç (Explorer’da sağ tık → Open with Live Server varsa o, yoksa dosyaya çift tıkla). Birkaç araç ekleyip sıralama menüsünü dene. Çalışmazsa tarayıcıda F12 → Console sekmesindeki kırmızı mesajı bana yaz.
+
+dediğin yeri niye degıstırecez
+Explaining why the search change is optional.
+Bu değişiklik sıralama için gerekli değil, isteğe bağlı bir ek geliştirme. Atlayabilirsin.
+
+Şu an arama kutusu sadece marka ve modele bakıyor. O satırdaki kod a.marka + " " + a.model, yani arama bu iki yazının içinde geçen kelimeyi arıyor. “Toyota” ya da “Corolla” yazınca sonuç gelir ama “dizel” ya da “2018” yazarsan hiçbir araç çıkmaz.
+
+Satırı değiştirince arama yıl ve yakıt türünü de kapsıyor:
+
+“dizel” yazınca yakıtı dizel olan araçlar,
+“2018” yazınca model yılı 2018 olanlar,
+“benzin” yazınca benzinli araçlar görünür.
+Önerme sebebi şuydu: arama özelliği kodunda zaten vardı, yani “arama kutusu ekle” görevi için yazacak yeni bir şey kalmamıştı. Bu küçük değişiklik, issue’da “araç adına, markasına, yılına ve yakıtına göre arama” diye yazabileceğin gerçek bir geliştirme oluyor.
+
+Karar senin:
+
+Değiştirirsen: arama daha kullanışlı olur ve “arama kutusu” issue’su için commit’te gösterecek bir değişikliğin olur.
+Değiştirmezsen: sadece sıralama çalışır, kodun yine sorunsuz olur. Ama hocan “arama kutusu ekle” görevini yeni bir şey olarak bekliyorsa, kutu zaten varken gösterecek bir değişiklik kalmaz. Bunu hocana sorabilirsin.
+Değiştirmeye karar verirsen satırı daha önce verdiğim şekilde değiştir. Vazgeçersen 1., 3. ve 4. adımları yapmak yeterli.
+
+tarayıcıda nasıl açacam
+
+Explaining ways to open a file in a browser.
+Üç kolay yol var, hangisi sana uyuyorsa onu kullan.
+
+1. Terminalden (en hızlısı)
+VS Code’daki terminale şunu yaz ve Enter’a bas:
+
+start index.html
+Sayfa varsayılan tarayıcında açılır.
+
+2. VS Code’dan
+Sol taraftaki dosya listesinde index.html üzerine sağ tıkla, Reveal in File Explorer de. Açılan klasörde index.html dosyasına çift tıkla.
+
+3. Klasörden
+Windows’ta Masaüstü → kişisel araç garajı klasörünü aç, index.html dosyasına çift tıkla.
+
+Sayfa açıldıktan sonra:
+
+Giriş ekranı çıkarsa bir isim yazıp devam et.
+Birkaç araç ekle (farklı marka ve yıllarda).
+Arama kutusunun yanındaki sıralama menüsünü değiştirip listenin sıralandığını kontrol et.
+Kodda değişiklik yapıp Ctrl+S ile kaydettikten sonra tarayıcıda F5 ile sayfayı yenile. Yenilemezsen eski kod çalışır, değişiklik görünmez.
+
+Sıralama menüsü görünmüyorsa ya da seçince bir şey olmuyorsa tarayıcıda F12'ye bas, Console sekmesindeki kırmızı mesajı bana yaz.
+
+commit nasıl atacam
+
+Outlining the steps for committing changes.
+Önce sıralamanın çalıştığından emin ol, sonra terminalde şunları sırayla yaz.
+
+1. Değişiklikleri gör
+
+git status
+index.html kırmızı renkle “modified” olarak görünmeli. Başka dosya da kırmızıysa kontrol et, istemediğin bir şey varsa söyle.
+
+2. Commit’e hazırla
+
+git add index.html
+3. Commit at
+
+git commit -m "Arama ve sıralama özellikleri eklendi"
+Başarılıysa 1 file changed, ... insertions(+) gibi bir çıktı çıkar. Bu, commit’in atıldığı demek.
+
+4. Kontrol et
+
+git log --oneline -3
+En üstte kendi commit mesajını görmelisin.
+
+Commit’i bir issue ile ilişkilendirmek istersen mesaja issue numarasını ekle, örneğin git commit -m "Arama ve sıralama özellikleri eklendi #6". Numarayı GitHub’da issue’nun başlığının yanında görürsün.
+
+Hata çıkarsa:
+
+Please tell me who you are yazarsa Git’e kim olduğunu söylemen gerekir:
+git config --global user.name "Zeynep Turan"
+git config --global user.email "github-e-postan@ornek.com"
+E-posta GitHub hesabındakiyle aynı olsun. Sonra 3. adımı tekrarla.
+
+nothing to commit yazarsa dosya kaydedilmemiş olabilir, VS Code’da Ctrl+S ile kaydedip tekrar dene.
+Fareyle yapmak istersen: VS Code’da sol taraftaki Source Control simgesine (dallanan çizgi) tıkla, index.html yanındaki + işaretine bas, üstteki kutuya mesajı yaz ve Commit düğmesine bas.
+
+Commit atıldıktan sonra sıradaki adım git push ile GitHub’a göndermek. Commit çıktısını buraya yaz, devam edelim.
+
+git hup ta commişt mi atacaz
+
+Hayır, commit’i GitHub sitesinde değil, kendi bilgisayarında (VS Code terminalinde) atıyorsun. Üç ayrı adım var:
+
+Commit (bilgisayarında): Değişikliği kendi bilgisayarında kayıt altına alırsın. Bunu VS Code terminalinde git commit ile yaparsın.
+Push (bilgisayarından GitHub’a): Bu kayıtları GitHub’a gönderirsin. Yine terminalde git push ile yaparsın.
+GitHub sitesi: Gönderilen commit’ler orada görünür. Pull request’i ve merge’ü artık GitHub sitesinde yaparsın.
+Yani sıra şöyle: önce commit, sonra push, sonra GitHub’da görürsün. Commit atmadan push etsen gönderilecek bir şey olmaz.
+
+Şu an yapman gereken, VS Code terminalinde:
+
+git add index.html
+git commit -m "Arama ve sıralama özellikleri eklendi"
+Commit başarılı olunca bana çıktıyı yaz, sonra push’u birlikte yaparız.
+
+push u nasıl atacam
+
+Commit’i attıysan, terminale şunu yaz ve Enter’a bas:
+
+git push -u origin arama-filtre-ozellikleri
+Bu branch’i ilk kez GitHub’a gönderdiğin için -u origin arama-filtre-ozellikleri kısmı gerekli. Branch’i --no-track ile açtığımızdan düz git push yazarsan hata verir.
+
+Ne olabilir:
+
+Giriş penceresi açılırsa: GitHub hesabınla (zeynepturan-dev) tarayıcıdan giriş yapıp Authorize de. Sonra VS Code’a dön, push devam eder.
+Başarılı olursa: Sonunda şuna benzer satırlar çıkar:
+* [new branch]      arama-filtre-ozellikleri -> arama-filtre-ozellikleri
+branch 'arama-filtre-ozellikleri' set up to track 'origin/arama-filtre-ozellikleri'.
+Hata çıkarsa: Mesajı ya da ekran görüntüsünü buraya at.
+Kontrol et: GitHub’da repo sayfasına git (github.com/zeynepturan-dev/webprojesi), sayfayı yenile. Üstte sarı bir bantta “arama-filtre-ozellikleri had recent pushes” yazan Compare & pull request düğmesi çıkar. Çıkmazsa sol üstteki branch listesinden (main yazan yer) arama-filtre-ozellikleri dalını seçebilirsin.
+
+Push başarılı olunca sıradaki adım pull request açıp merge etmek. Çıktıyı yaz, birlikte devam edelim.
+
+git hupta ne yapacaz
+
+Adım kartı hazırlanıyor
+1
+2
+3
+4
+5
+6
+Repo sayfasını aç ve yenile
+Tarayıcıda github.com/zeynepturan-dev/webprojesi adresine git, Code sekmesinde ol ve F5 ile yenile. Push başarılıysa üstte sarı bir bantta arama-filtre-ozellikleri dalı için Compare & pull request düğmesi çıkar.
+Bu adımlar sadece push başarılı olduktan sonra çalışır. Önce terminalde git push -u origin arama-filtre-ozellikleri komutunun hata vermeden bittiğinden emin ol.
+
+Ayrıca 4 issue’yu henüz açamadıysan, pull request’ten önce açmak daha düzenli olur. Çeviri sorunu çözüldüyse yeni issue’ları açıp numaralarını açıklamaya yazabilirsin.
+
+Her adımda takılırsan ekran görüntüsünü at, birlikte bakarız.
+
+yarın saat 01:00 saatine kadar ücretsiz mesaj hakkınız kalmadı
+
+ya
+
+Claude bir yapay zekadır ve hata yapabilir. Lütfen yanıtları tekrar kontrol edin.
+Claude yanıtı tamamladı
+Şu an bulunduğun branch:
+
+
+bash
+arama-filtre-ozellikleri
+Ancak dikkat: Henüz kendi değişikliklerini bu branch'e eklememişsin. Çünkü working tree clean yazıyor.
+
+Şimdi ne yapmalısın?
+1. index.html açılmış. Projende yapmak istediğin arama, sıralama ve filtreleme arayüzü değişikliklerini tamamla ve dosyaları kaydet.
+
+2. Terminale yaz:
+
+
+bash
+git status
+Değiştirdiğin dosyalar görünmeli.
+
+3. Değişiklikleri ekle:
+
+
+bash
+git add .
+4. Commit oluştur:
+
+
+bash
+git commit -m "Arama sıralama ve filtreleme arayüzü düzenlendi"
+5. GitHub'a gönder:
+
+
+bash
+git push -u origin arama-filtre-ozellikleri
+Push tamamlandığında
+GitHub'da arama-filtre-ozellikleri isimli branch'in oluşacak ve değişikliklerin oraya gönderilecek.
+
+Önemli bir nokta
+Senin GitHub'daki ana branch'in main. Bu yüzden doğrudan main dalına göndermek yerine şu an yaptığın gibi ayrı bir branch üzerinden ilerlemek doğru.
+
+Şimdi senden istediğim: Önce projende değişikliklerini yap, ardından git status çıktısını buraya gönder. Birlikte push işlemini tamamlayalım.
+
+
+Bu da ilgini çekebilir.
+
+
+Hostadvice
+Hostinger: %82 indirim
+Web hosting + 1 yıl ücretsiz domain.
+Reklam
+
+push atmıs mıyım
+
+Hayır, henüz push atmamışsın. 😊
+
+Gönderdiğin terminal çıktısında:
+
+GitHub bağlantısı kurulmuş.
+
+main üzerinden yeni branch oluşturulmuş.
+
+Henüz commit yapılmamış.
+
+git push komutu çalıştırılmamış.
+
+Şimdi önce değişikliklerini yapıp kaydet. Ardından şu komutları sırayla çalıştır:
+
+
+bash
+git add .
+git commit -m "Arama filtreleme ve sıralama eklendi"
+git push -u origin arama-filtre-ozellikleri
+Önemli: Push işleminin başarılı olduğunu terminalde görmeden tamamlandı diyemeyiz.
+
+İstersen komutları çalıştırdıktan sonra terminal çıktısını gönder, kontrol edeyim.
+
+
+image.png
+Bu ekran GitHub'a giriş yapmanı istiyor. Merak etme, normal bir işlem. 😊
+
+Şimdi şu adımları izle:
+
+Mavi Sign in with your browser butonuna tıkla.
+
+Tarayıcı açılacak.
+
+GitHub hesabına giriş yap.
+
+VS Code'un GitHub erişim izni istediğinde Authorize Visual Studio Code seçeneğine tıkla.
+
+VS Code'a geri dön.
+
+Ardından terminale şu komutu yaz:
+
+
+bash
+git push -u origin arama-filtre-ozellikleri
+Başarılı
+olursa
+ Değişikliklerin GitHub'a gönderilmiş olacak.
+
+Not: GitHub şifreni veya erişim token'ını kimseyle paylaşma.
+
+Giriş yaptıktan sonra ekran görüntüsünü gönder, sonraki adımı birlikte yapalım.
+
+
+image.png
+Evet, doğru ekrandasın! 😊
+
+Şimdi yeşil butona tıkla:
+
+Authorize git-ecosystem
+Ardından:
+
+GitHub yetkilendirmeyi tamamlayacak.
+
+VS Code'a geri döneceksin.
+
+VS Code terminalini aç.
+
+Şu komutu çalıştır:
+
+
+bash
+git push -u origin arama-filtre-ozellikleri
+5. İşlem başarılı olursa branch'in GitHub'a gönderilmiş olacak.
+
+Yeşil butona bastıktan sonra gelen ekranı da gönder, birlikte devam edelim.
+
