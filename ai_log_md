@@ -1016,6 +1016,673 @@ Authorize git-ecosystem
 Ardından:
 
 GitHub yetkilendirmeyi tamamlayacak.
+Mevcut web projenize, site içerisindeki içeriklerin yönetilebildiği bir yönetim paneli (Admin Panel) ekleyiniz. Yönetim paneli üzerinden veri ekleme, listeleme, güncelleme ve silme (CRUD) işlemleri gerçekleştirilebilmelidir.
+1. Yönetim paneli ana sayfası (Dashboard)
+- Sol tarafta dikey navigasyon menüsü bulunmalıdır.
+- Projeye ilişkin istatistikler kartlar içerisinde gösterilmelidir.
+- Toplam kayıt sayısı dinamik olarak gösterilmelidir.
+- Son eklenen kayıtlar listelenmelidir.
+- Ana siteye dönüş butonu bulunmalıdır.
+2. Veri ekleme (Create)
+- Yeni kayıt eklemek için bir form hazırlanmalıdır.
+- Formda projeye uygun en az 5 veri alanı bulunmalıdır.
+- Zorunlu alanların kontrolü yapılmalıdır.
+- Eklenen kayıtlar otomatik olarak listelenmelidir.
+3. Veri listeleme (Read)
+- Kayıtlar tablo içerisinde gösterilmelidir.
+- Her kaydın benzersiz bir ID değeri olmalıdır.
+- Tablo içerisinde arama yapılabilmelidir.
+- Her satırda düzenle ve sil butonları bulunmalıdır.
+4. Veri güncelleme (Update)
+- Düzenle butonuna basıldığında mevcut bilgiler forma aktarılmalıdır.
+- Kullanıcı istediği bilgileri değiştirebilmelidir.
+- Güncelleme sonrasında değişiklikler tabloya ve web sitesine yansıtılmalıdır.
+5. Veri silme (Delete)
+- Her kayıt için silme işlemi yapılabilmelidir.
+- Silme işleminden önce kullanıcıdan onay alınmalıdır.
+- Silinen kayıt hem yönetim panelinden hem de web sitesinden kaldırılmalıdır.
+6. Veri kalıcılığı
+- Veriler localStorage veya veri tabanı kullanılarak saklanmalıdır.
+- Sayfa yenilendiğinde kayıtlar kaybolmamalıdır.
+- Yönetim panelinde gerçekleştirilen işlemler web sitesinin kullanıcı tarafına yansıtılmalıdır.
+
+Mevcut web projesine yönetici paneli ekleme kararı veriliyor.
+
+Projenize yönetim paneli eklemek için önce mevcut yapıya bakıyorum.
+
+Admin paneli Kişisel Araç Garajım projene ekleyeceğimizi varsayıyorum. Mevcut tasarımını ve localStorage yapını bozmadan ekleyebilmem için index.html, style.css ve script.js dosyalarını buraya yükler ya da içeriklerini yapıştırır mısın? GitHub deposu herkese açıksa linkini göndermen de yeterli olabilir.
+
+Planım şöyle:
+
+Panel: admin.html sayfasında sol menü, istatistik kartları, toplam araç sayısı, son eklenenler ve siteye dönüş butonu olacak.
+Form: Plaka, marka, model, yıl, kilometre ve yakıt türü gibi alanlar, zorunlu alan kontrolüyle birlikte yer alacak.
+Tablo: Benzersiz ID, arama, düzenle ve onaylı sil butonları bulunacak.
+Veri: Panel ve ana site aynı localStorage anahtarını kullanacak. Böylece değişiklikler siteye yansıyacak ve sayfa yenilenince kaybolmayacak.
+
+Proje bu değilse ya da sıfırdan, tüm dosyalarıyla hazır bir sürüm istiyorsan söylemen yeterli.
+
+adım adım ne yapacagımızı söyle
+
+Dosyalarını gönder. index.html, style.css ve script.js içeriklerini buraya yapıştır. Özellikle araç kayıtlarının localStorage'da hangi adla ve hangi alanlarla tutulduğunu görmem gerekiyor.
+Yedek al ve dal aç. VS Code terminalinde proje klasöründeyken şunu çalıştır: git checkout -b admin-panel
+Ortak veri yapısını kuralım. Ana site ve panel aynı localStorage anahtarını kullanacak. Her araca benzersiz bir ID vereceğiz.
+Panel sayfalarını oluşturalım. admin.html, admin.css ve admin.js dosyalarını ekleyeceğiz.
+Dashboard'u yapalım. Sol menü, istatistik kartları, toplam kayıt sayısı, son eklenen araçlar ve "Ana Siteye Dön" butonu olacak.
+Ekleme ve listelemeyi yapalım. En az 5 alanlı, zorunlu alan kontrolü olan bir form ve arama yapılabilen bir tablo hazırlayacağız.
+Güncelleme ve silmeyi ekleyelim. "Düzenle" butonu bilgileri forma taşıyacak. "Sil" butonu önce onay isteyecek.
+Test edelim. Araç ekle, düzenle ve sil. Her işlemden sonra ana siteyi ve paneli yenileyip verilerin korunduğunu kontrol et.
+GitHub'a gönderelim.
+git add .
+git commit -m "Admin paneli eklendi"
+git push -u origin admin-panel
+
+Şimdi 1. adımla başlayalım: üç dosyanın içeriğini gönderir misin?
+
+ilk ne gönderecem sana dosyalar nerde
+
+Önce index.html dosyasını gönder. Dosyalar bilgisayarındaki proje klasöründe ve GitHub depondadır.
+
+VS Code'dan:
+
+VS Code'u aç.
+File > Open Folder (Dosya > Klasör Aç) ile araç garajı projenin klasörünü seç.
+Soldaki dosya listesinden index.html'e tıkla.
+Ctrl + A (tümünü seç), sonra Ctrl + C (kopyala) yap.
+Buraya gelip Ctrl + V ile yapıştır ve gönder.
+
+Klasörün yerini bilmiyorsan:
+
+github.com'da hesabına gir.
+Sağ üstteki profil resmine tıkla ve Repositories bölümünü aç.
+Araç garajı deposunu aç, index.html'e tıkla.
+Sağ üstteki kopyala simgesine bas ve buraya yapıştır.
+
+Dosyayı göremezsen deponun sol üstündeki dal (branch) menüsünden diğer dallara da bak.
+
+index.html'den sonra aynı şekilde script.js ve style.css dosyalarını göndereceksin.
+
+Doğru klasörü açmışsın. Ama ekranın ortasında açık olan dosya Cyber Quest oyunu (cyber-quest-8-level-v4.html), araç garajı değil.
+
+Soldaki listeden index.html'e tıkla. ("kişisel arac garajı" yazısının altında.)
+Kod alanının içine bir kez tıkla.
+Ctrl + A, sonra Ctrl + C yap.
+Buraya Ctrl + V ile yapıştır ve gönder.
+
+Ekran görüntüsü yerine kodun kendisini yapıştır, çünkü görüntüde kodun yalnızca bir kısmı görünür.
+
+<!DOCTYPE html> <html lang="tr"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Kişisel Araç Garajım</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="
+Yapıştırılan · 407 satır
+
+Kod tam geldi; şimdi siteyle aynı verileri kullanan yönetim panelini hazırlıyorum.
+
+admin.html hazır; içinde dashboard, ekleme, arama, düzenleme ve onaylı silme var. Tarayıcıda henüz denemedim.
+
+1. Dosyayı ekle: admin.html dosyasını indirip index.html ile aynı klasöre koy. Sonra index.html içinde aşağıdaki üç değişikliği yap. Ctrl + F ile arayabilirsin.
+
+2. Panel bağlantısı: id="cikisBtn" yazan satırı bul ve o satırın tamamını bununla değiştir:
+
+html
+<div>
+  <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+  <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+</div>
+
+3. Plaka ve kilometre sitede görünsün: ust.querySelector(".yakit").textContent = a.yakit; satırının altına ekle:
+
+js
+const ek = document.createElement("p");
+ek.className = "marka";
+ek.textContent = [a.plaka, a.km != null ? a.km.toLocaleString("tr-TR") + " km" : ""].filter(Boolean).join(", ");
+ust.appendChild(ek);
+
+4. Site kendiliğinden güncellensin: En alttaki // ---------- Başlat ---------- satırının üstüne ekle:
+
+js
+function verileriYenile() {
+  araclar = JSON.parse(localStorage.getItem(ANAHTAR_ARAC)) || [];
+  formuSifirla();
+  kullaniciyiGoster();
+}
+window.addEventListener("storage", verileriYenile);
+window.addEventListener("pageshow", function (e) { if (e.persisted) verileriYenile(); });
+
+5. Test et: index.html'i aç, "Yönetim paneli"ne tıkla, bir araç ekle, düzenle ve sil. Her adımda ana siteye dönüp kontrol et.
+
+6. GitHub'a gönder: Ekran görüntüsüne göre zaten bir özellik dalındasın. Panel için yeni dal açıp gönder:
+
+git checkout -b admin-panel
+git add index.html admin.html
+git commit -m "Admin paneli eklendi"
+git push -u origin admin-panel
+
+Bir yerde takılırsan hata mesajını ya da ekran görüntüsünü gönder.
+
+simdi ben koda ne yapacam
+
+Sırayla gidelim. Şimdilik sadece şu iki şeyi yap:
+
+1. admin.html dosyasını indir.
+Bu sohbetteki admin dosya kartından indir. Büyük ihtimalle İndirilenler (Downloads) klasörüne düşer.
+
+2. Dosyayı projenin içine taşı.
+İndirilen admin.html dosyasını fareyle tutup VS Code'da soldaki dosya listesine, index.html'in olduğu yere sürükle ve bırak. Sorarsa Copy (Kopyala) seçeneğine bas.
+
+Sonunda solda şunları görmelisin:
+
+kişisel arac garajı
+  admin.html   ← yeni
+  index.html
+  script.js
+  style.css
+  ...
+
+admin.html'in kodunda hiçbir şey değiştirmeyeceksin, o hazır. Yalnızca index.html'e üç küçük ekleme yapacağız ve onları tek tek göstereceğim.
+
+Dosyayı sürükledikten sonra "tamam" yaz.
+
+benim zaten projem var onun ustune kod ekleyerek bunları yapmam lazım
+
+Evet, yaptığımız tam olarak bu: mevcut projen aynen kalıyor, üstüne ekleme yapıyoruz. admin.html yeni bir proje değil, senin projenin yönetim paneli sayfası. Senin araç kayıtlarını okuyup değiştiriyor.
+
+admin.html'i klasöre koyduktan sonra kendi koduna ilk eklemeyi yapalım:
+
+VS Code'da index.html'i aç.
+Ctrl + F bas ve cikisBtn yaz. İlk bulduğu yer şu satır olacak:
+html
+<button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+Bu satırı sil ve yerine şunu yapıştır:
+html
+<div>
+  <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+  <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+</div>
+Ctrl + S ile kaydet.
+index.html'i tarayıcıda aç. Sağ üstte "Yönetim paneli" butonunu görmelisin.
+
+Butonu görünce "oldu" yaz, ikinci eklemeye geçelim. Ödevde panelin ayrı sayfa değil, index.html'in içinde olması isteniyorsa bunu söyle, ona göre düzenleyeyim.
+
+admin html nerde
+
+Dosyayı tekrar paylaşıyorum.
+
+Presented file
+
+Bu mesajdaki admin adlı dosya kartı, senin admin.html dosyan. Bilgisayarında kendiliğinden oluşmaz, indirmen gerekiyor:
+
+Dosya kartındaki indirme düğmesine bas.
+Bilgisayarında İndirilenler (Downloads) klasörünü aç. admin.html orada olacak.
+Onu sürükleyip VS Code'da soldaki listeye, index.html'in yanına bırak.
+
+İndiremiyorsan karta tıklayıp kodu aç ve tamamını kopyala. Sonra VS Code'da proje adının yanındaki yeni dosya simgesine bas, adını admin.html yap, kodu yapıştır ve Ctrl + S ile kaydet.
+
+indirdim simdi ne yapacam
+
+1. Dosyayı projeye taşı: İndirilenler klasöründen admin.html'i tutup VS Code'da soldaki listeye, index.html'in yanına sürükle. Copy diye sorarsa ona bas.
+
+2. Panel butonunu ekle (bunu yaptıysan geç):
+
+Soldan index.html'i aç.
+Ctrl + F bas, cikisBtn yaz.
+İlk bulunan <button id="cikisBtn" ...> satırını sil ve yerine şunu yapıştır:
+html
+<div>
+  <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+  <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+</div>
+
+3. Kaydet: Ctrl + S
+
+4. Dene: Proje klasöründe index.html'e çift tıkla. Kullanıcı adını girince sağ üstte "Yönetim paneli" butonu çıkacak. Ona bas.
+
+Panel açıldı mı? "Açıldı" yaz ya da ekran görüntüsü gönder, sonra ikinci eklemeye geçelim.
+
+sürüklenmiyor
+
+Sorun değil, sürüklemeden kopyala-yapıştır ile yapalım:
+
+İndirilenler (Downloads) klasörünü aç.
+admin.html'e bir kez tıkla ve Ctrl + C yap.
+VS Code'da soldaki index.html'e sağ tıkla ve Reveal in File Explorer (Dosya Gezgini'nde Göster) seçeneğine bas. Projenin klasörü açılacak.
+O pencerede boş bir yere tıkla ve Ctrl + V yap.
+
+VS Code'da soldaki listede admin.html'i görmelisin. Görünce "oldu" yaz.
+
+Dosyanın adı admin (1).html gibi bir şeyse, üstüne sağ tıklayıp Yeniden adlandır ile admin.html yap. Yoksa paneldeki buton dosyayı bulamaz.
+
+bu cıktı
+
+Harika, doğru klasör bu, senin proje klasörün. admin dosyası henüz burada yok.
+
+Bu pencereyi kapatma. Klavyeden Windows + E ile ikinci bir pencere aç.
+Soldan İndirilenler'e tıkla.
+admin dosyasını bul, bir kez tıkla ve Ctrl + C yap.
+Ekran görüntüsündeki proje penceresine dön.
+Listenin altındaki boş beyaz alana bir kez tıkla ve Ctrl + V yap.
+
+Listede index'in yanında admin adlı, Edge simgeli bir dosya daha görünmeli. Sonunda .html yazmaması normal, Windows uzantıyı gizliyor.
+
+İndirilenler'de admin yoksa o klasörün ekran görüntüsünü gönder.
+
+Süper, admin artık projenin içinde. ✅
+
+Şimdi panele geçiş butonunu ekleyelim:
+
+VS Code'da soldan index.html'e tıkla.
+Ctrl + F bas ve cikisBtn yaz.
+İlk bulunan şu satırı farenle baştan sona seç:
+html
+<button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+Seçiliyken aşağıdakini yapıştır; eski satırın yerine geçecek:
+html
+<div>
+  <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+  <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+</div>
+Ctrl + S ile kaydet.
+Klasördeki index dosyasına çift tıkla. Sayfa zaten açıksa F5 ile yenile.
+
+Sağ üstte "Yönetim paneli" butonunu göreceksin. Ona basınca açılan ekranın görüntüsünü gönder.
+
+bu mu
+
+Evet, 134. satır, tam orası. ✅
+
+Soldaki 134 rakamına bir kez tıkla. Satırın tamamı seçilecek.
+Seçiliyken aşağıdakini kopyalayıp Ctrl + V ile yapıştır:
+html
+      <div>
+        <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+        <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+      </div>
+</header> satırı hemen altında ayrı satırda durmalı. Aynı satıra yapışmışsa </header>'ın önüne tıklayıp Enter'a bas.
+Ctrl + S ile kaydet.
+index'i tarayıcıda aç ya da F5 ile yenile.
+
+"Yönetim paneli" butonuna bas ve açılan ekranın görüntüsünü gönder.
+
+yani bu kodu nereye yazacam
+
+Senin ekranındaki 134. satırın yerine yazacaksın. Yani <button id="cikisBtn"... satırı gidecek, yeni kod oraya gelecek.
+
+satırda, satırın en sonuna tıkla.
+Klavyeden Shift + Home yap. Satır maviye boyanacak.
+Delete tuşuna bas. Satır boş kalacak.
+İmleç o boş satırdayken Ctrl + V ile şu kodu yapıştır:
+html
+<div>
+  <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+  <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+</div>
+
+Sonuç böyle görünmeli:
+
+html
+      </div>
+      <div>
+        <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+        <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+      </div>
+    </header>
+Ctrl + S ile kaydet ve ekran görüntüsünü gönder.
+
+134 ten sonrasını silecek miyim
+
+Hayır, yalnızca 134. satırı sileceksin. 135'teki </header> ve altındaki her şey aynen kalacak.
+
+Şu an:
+
+html
+      </div>
+      <button id="cikisBtn" ...>Kullanıcıyı değiştir</button>    ← sadece bu silinecek
+    </header>
+
+Sonra:
+
+html
+      </div>
+      <div>
+        <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+        <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+      </div>
+    </header>
+
+Yanlışlıkla fazla bir şey silersen Ctrl + Z ile geri alabilirsin.
+
+suan dogru mu
+
+Neredeyse doğru, yeni kod yerinde. Yalnızca iki fazla satır var: 134'teki </div> ve ikinci </header>.
+
+Önce 140. satıra (alttaki </header>) tıkla ve Ctrl + Shift + K yap. Satır silinir.
+Sonra 134. satıra (</div>) tıkla ve yine Ctrl + Shift + K yap.
+Ctrl + S ile kaydet.
+
+Sonuç böyle olmalı:
+
+html
+        <p id="karsilama"></p>
+      </div>
+      <div>
+        <a href="admin.html" ...>Yönetim paneli</a>
+        <button id="cikisBtn" ...>Kullanıcıyı değiştir</button>
+      </div>
+    </header>
+
+Kaydettikten sonra index'i tarayıcıda aç ya da F5 ile yenile. "Yönetim paneli" butonuna bas ve ekran görüntüsünü gönder.
+
+nasıl kaydedevm
+
+Klavyeden Ctrl tuşunu basılı tut ve S tuşuna bas.
+
+Ya da sol üstten File > Save (Dosya > Kaydet) seçeneğine tıkla.
+
+Kaydedildiğini üstteki index.html sekmesinden anlarsın: ismin yanında beyaz nokta varsa kaydedilmemiştir, X görünüyorsa kaydedilmiştir.
+
+kaydettim simdi ne yapacam
+
+Şimdi butonu deneyelim:
+
+Proje klasöründeki index dosyasına çift tıkla. Sayfa tarayıcıda zaten açıksa F5 ile yenile.
+Kullanıcı adı sorarsa bir ad yazıp Garaja gir'e bas.
+Sağ üstte "Yönetim paneli" butonuna bas.
+Açılan sayfada Araç ekle bölümünden bir araç ekle.
+Ana siteye dön'e bas. Eklediğin araç burada da görünmeli.
+
+Sonucun ekran görüntüsünü gönder. Her şey çalışıyorsa plaka-kilometre gösterimini ve otomatik güncellemeyi ekleyeceğiz; bu iki küçük adım kaldı. Sonra GitHub'a göndereceğiz.
+
+Her şey yerinde: admin klasörde, index de az önce kaydedilmiş. ✅
+
+Şimdi bu pencerede index dosyasına çift tıkla. Tarayıcıda site açılacak.
+
+Kullanıcı adı isterse yaz ve Garaja gir'e bas.
+Sağ üstte "Yönetim paneli" butonuna bas.
+
+Açılan tarayıcı ekranının görüntüsünü gönder. Buton görünmüyorsa da o ekranın görüntüsünü gönder.
+
+🎉 Panel çalışıyor! Eski araçların (audi a4 ve bmw e60) da görünüyor, yani siteyle aynı verileri kullanıyor.
+
+Sıradaki ekleme, plaka ve kilometrenin ana sitede de görünmesi. Bu kez hiçbir şey silmeyeceksin.
+
+VS Code'da index.html'de Ctrl + F yap ve şunu ara: ust.querySelector(".yakit")
+Bulduğun satırın en sonuna tıkla (a.yakit; yazısından sonra).
+Enter'a bas. Boş bir satır açılacak.
+Şunu yapıştır:
+js
+const ek = document.createElement("p");
+ek.className = "marka";
+ek.textContent = [a.plaka, a.km != null ? a.km.toLocaleString("tr-TR") + " km" : ""].filter(Boolean).join(", ");
+ust.appendChild(ek);
+Ctrl + S ile kaydet.
+
+Denemek için: Panelde bir aracın yanındaki Düzenle'ye bas (listeyi görmek için aşağı in). Plaka ve kilometre yazıp Değişiklikleri kaydet'e, sonra Ana siteye dön'e bas. Kartta plaka ve km görünmeli.
+
+Ekran görüntüsünü gönder.
+
+Evet, doğru yeri buldun: 327. satır. ✅ Bu satırı silmiyorsun.
+
+satırda a.yakit; yazısının hemen sağına tıkla.
+Enter'a bas. Altında boş bir satır açılacak.
+Aşağıdaki kodu kopyala ve Ctrl + V ile yapıştır:
+js
+    const ek = document.createElement("p");
+    ek.className = "marka";
+    ek.textContent = [a.plaka, a.km != null ? a.km.toLocaleString("tr-TR") + " km" : ""].filter(Boolean).join(", ");
+    ust.appendChild(ek);
+Ctrl + S ile kaydet.
+
+Yapıştırınca ekran görüntüsü gönder, kontrol edeyim.
+
+yaptım simdi
+
+Güzel. Şimdi deneyelim:
+
+Tarayıcıda panele dön ve F5 ile yenile.
+Aşağı inip Araç listesi tablosunu bul.
+audi a4 satırında Düzenle'ye bas.
+Plaka (örneğin 42 ABC 123) ve Kilometre (örneğin 150000) yaz.
+Değişiklikleri kaydet'e bas.
+Soldan Ana siteye dön'e bas ve F5 ile yenile.
+
+audi a4 kartında plaka ve km yazmalı. O ekranın görüntüsünü gönder.
+
+Kartlar kaybolduysa ya da sayfa bozulduysa da görüntü gönder, yapıştırdığın yeri kontrol ederiz.
+
+Panel sorunsuz. ✅ Şu an sayfanın üst kısmındasın, tablo daha aşağıda.
+
+Soldaki menüde "Araç listesi"'ne tıkla. Sayfa tabloya inecek.
+audi a4 satırının sağındaki Düzenle'ye bas. Bilgiler yukarıdaki forma dolacak.
+Plaka kutusuna 42 ABC 123, Kilometre kutusuna 150000 yaz.
+Altındaki sarı Değişiklikleri kaydet butonuna bas.
+Soldan Ana siteye dön'e bas.
+
+Ana sitede audi a4 kartının görüntüsünü gönder; plaka ve km yazıyor mu bakalım.
+
+oldu
+
+Harika! 🎉 Ekleme, güncelleme ve ana siteye yansıma tamam.
+
+Silmeyi dene: Panelden deneme amaçlı bir araç ekle, sonra Sil'e bas. Onay sorusu çıkmalı ve araç hem panelden hem ana siteden kalkmalı.
+
+Ardından son kod eklemesi, site açık sekmede kendiliğinden güncellensin diye:
+
+index.html'de Ctrl + F yap ve Başlat yaz.
+// ---------- Başlat ---------- satırının en başına tıkla.
+Enter'a bas, sonra yukarı ok tuşuyla boş satıra çık.
+Şunu yapıştır:
+js
+function verileriYenile() {
+  araclar = JSON.parse(localStorage.getItem(ANAHTAR_ARAC)) || [];
+  formuSifirla();
+  kullaniciyiGoster();
+}
+window.addEventListener("storage", verileriYenile);
+window.addEventListener("pageshow", function (e) { if (e.persisted) verileriYenile(); });
+Ctrl + S ile kaydet ve sayfayı F5 ile yenile.
+
+Kartlar yine görünüyorsa "tamam" yaz; son olarak GitHub'a göndereceğiz.
+
+bu kodu niye yazıcam
+
+Site ve panel iki ayrı sekmede açıkken, panelde yaptığın değişikliğin site sekmesinde yenilemeden görünmesi için.
+
+Kodsuz: Panelde araç eklersin, açık duran site sekmesi eski listeyi gösterir. F5'e basınca güncellenir.
+Kodla: Site sekmesi kendiliğinden güncellenir.
+
+Ayrıca açık kalmış eski bir sekmede işlem yaparsan, eski listenin paneldeki değişikliklerin üstüne yazılmasını da önler.
+
+Ödevdeki "değişiklikler web sitesine yansıtılmalı" şartı, yenileyince güncellendiği için büyük olasılıkla zaten karşılanıyor. Yine de eklemeni öneririm; kısa bir kod ve öğretmenin iki sekmeyle denerse sorun çıkmaz.
+
+Eklemek istemiyorsan "geç" yaz, doğrudan GitHub'a gönderme adımına geçelim.
+
+Evet, doğru yer. Ekran sağa kaymış, o yüzden satırların başı görünmüyor. Kod için 409. satırdaki boşluğu kullanacağız.
+
+409. satıra (Başlat yazısının hemen üstündeki boş satır) bir kez tıkla.
+Enter'a bas.
+Şu kodu kopyalayıp Ctrl + V ile yapıştır:
+js
+function verileriYenile() {
+  araclar = JSON.parse(localStorage.getItem(ANAHTAR_ARAC)) || [];
+  formuSifirla();
+  kullaniciyiGoster();
+}
+window.addEventListener("storage", verileriYenile);
+window.addEventListener("pageshow", function (e) { if (e.persisted) verileriYenile(); });
+Ctrl + S ile kaydet.
+Tarayıcıda siteyi F5 ile yenile.
+
+Araçların görünüyorsa "tamam" yaz. Kartlar kaybolduysa ekran görüntüsü gönder ya da Ctrl + Z ile geri al.
+
+409 a mı yazacam bunu
+
+Evet, 409. satıra. 409'daki boş satıra tıkla ve yapıştır.
+
+Sonuç şu sırada olmalı:
+
+js
+arama.addEventListener("input", listele);      // 408, aynen kalır
+
+function verileriYenile() {                    // yeni kod buradan başlar
+  ...
+}
+window.addEventListener("storage", verileriYenile);
+window.addEventListener("pageshow", ...);      // yeni kod burada biter
+
+// ---------- Başlat ----------                // aynen kalır
+kullaniciyiGoster();
+
+Hiçbir satırı silmiyorsun. Yukarıdaki özet yalnızca yeri gösteriyor; kopyalayacağın kod bir önceki mesajdaki. Yapıştırdıktan sonra Ctrl + S yap.
+
+Tamamen doğru yapıştırmışsın. ✅ Kod tarafı bitti.
+
+Ctrl + S ile kaydet, siteyi F5 ile yenile. Araçlar görünüyorsa sorun yok.
+Şimdi GitHub'a gönderelim. VS Code'da üst menüden Terminal > New Terminal seç.
+Aşağıda açılan yere şu komutları tek tek yaz, her birinden sonra Enter'a bas:
+git checkout -b admin-panel
+git add index.html admin.html
+git commit -m "Admin paneli eklendi"
+git push -u origin admin-panel
+
+Son komut giriş penceresi açarsa GitHub hesabınla giriş yap.
+
+Bitince terminalin ekran görüntüsünü gönder, gitmiş mi kontrol edelim. Hata çıkarsa sonraki komuta geçmeden görüntüsünü at.
+
+terminal ne
+
+Terminal, komut yazıp Enter'a bastığın küçük siyah penceredir. VS Code'un içinde, ekranın alt kısmında açılır.
+
+Açmak için:
+
+VS Code'a geç.
+En üstteki menüde Terminal yazısına tıkla (Run'ın yanında).
+New Terminal'e tıkla.
+
+Altta şuna benzer bir satır göreceksin:
+
+PS C:\Users\ASUS\Desktop\kişisel arac garajı>
+
+İmleç onun yanında yanıp söner. İlk komutu oraya yapıştır ve Enter'a bas:
+
+git checkout -b admin-panel
+
+Switched to a new branch 'admin-panel' yazarsa olmuştur. Ekran görüntüsünü gönder, sonraki komuta geçelim.
+
+ne yapacam
+
+Terminali açtın, doğru klasördesin. ✅
+
+Şu komutu kopyala, yanıp sönen imlecin olduğu yere Ctrl + V ile yapıştır ve Enter'a bas:
+
+git checkout -b admin-panel
+
+Altında şöyle bir yazı çıkmalı:
+
+Switched to a new branch 'admin-panel'
+
+Çıkan sonucun ekran görüntüsünü gönder, ikinci komuta geçelim.
+
+hangi komutu kopyalayacam
+
+Bunu kopyala:
+
+git checkout -b admin-panel
+
+Kutunun sağ üstündeki kopyala simgesine basabilirsin. Sonra terminalde Ctrl + V, ardından Enter.
+
+bu kodu onun yanına mı yazcam
+
+Evet, tam yanına. garajı> yazısından sonra, beyaz imlecin olduğu yere:
+
+PS C:\Users\ASUS\Desktop\kişisel arac garajı> git checkout -b admin-panel
+
+Sen yalnızca git checkout -b admin-panel kısmını yazacaksın, soldaki yazı zaten orada. Sonra Enter'a bas.
+
+Mükemmel, yeni dal açıldı. ✅
+
+Şimdi ikinci komutu aynı şekilde yaz ve Enter'a bas:
+
+git add index.html admin.html
+
+Bu komut hiçbir şey yazmadan alt satıra geçebilir; bu normal, olmuş demektir. Uyarı olarak LF will be replaced by CRLF yazarsa o da sorun değil.
+
+Sonra üçüncüsünü yaz:
+
+git commit -m "Admin paneli eklendi"
+
+İkisini yaptıktan sonra ekran görüntüsünü gönder.
+
+İkinci komut da tamam. ✅ Oradaki warning hata değil, söylediğim satır sonu uyarısı.
+
+Şimdi üçüncü komutu yapıştır ve Enter'a bas:
+
+git commit -m "Admin paneli eklendi"
+
+2 files changed gibi bir yazı çıkmalı. Ardından son komut:
+
+git push -u origin admin-panel
+
+Giriş penceresi açılırsa GitHub hesabınla giriş yap. İkisinden sonra terminalin ekran görüntüsünü gönder.
+
+simdi ne yapacam
+
+Şimdilik bekle, hiçbir şey yazma. Commit başarılı (2 files changed), son komut da şu an GitHub'a gönderiyor.
+
+İmleç alt satırda öylece duruyorsa büyük ihtimalle GitHub giriş penceresi açılmıştır ve arkada kalmıştır:
+
+Görev çubuğuna ve tarayıcıya bak.
+GitHub penceresi varsa Sign in with your browser (Tarayıcıyla giriş yap) seçeneğine bas.
+Tarayıcıda hesabınla giriş yapıp Authorize (Yetkilendir) de.
+
+İşlem bitince terminalde şuna benzer bir satır çıkacak:
+
+branch 'admin-panel' set up to track 'origin/admin-panel'.
+
+O yazıyı ya da hata çıkarsa hatayı ekran görüntüsüyle gönder.
+
+🎉 Tebrikler, kodun GitHub'a gitti! admin-panel dalı oluştu.
+
+Ödevinde yalnızca GitHub'a yüklemen isteniyorsa işin bitti. Pull request de gerekiyorsa:
+
+Terminaldeki şu bağlantıya Ctrl tuşuyla tıkla: https://github.com/zeynepturan-dev/webprojesi/pull/new/admin-panel
+Açılan sayfada yeşil Create pull request butonuna bas.
+
+Öğretmenin değişiklikleri ana dalda (main) görmek istiyorsa, sonra aynı sayfada Merge pull request ve Confirm merge butonlarına bas. Önceki dalında henüz birleştirilmemiş işler varsa onlar da bu istekte görünebilir.
+
+Teslimden önce son bir kez silme işlemini dene: panelde deneme aracı ekle, Sil'e bas, onay ver ve ana sitede de kalktığını kontrol et.
+
+hangi baglantı
+
+Bu bağlantı:
+
+https://github.com/zeynepturan-dev/webprojesi/pull/new/admin-panel
+
+Üstüne tıklaman yeterli; tarayıcıda GitHub sayfası açılacak. Orada yeşil Create pull request butonuna bas.
+
+Bu adım yalnızca ödevde pull request isteniyorsa ya da değişikliklerin main dalında olması gerekiyorsa lazım. Kodun zaten GitHub'da.
+
+Pull request açılmış ve çakışma yok, her şey yolunda. ✅
+
+Açılan küçük pencerede Not now'a bas.
+Yeşil Merge pull request butonuna bas.
+Çıkan Confirm merge butonuna bas.
+
+Mor renkli Merged yazısını görünce admin panelin main dalına eklenmiş olacak ve ödevin bu kısmı tamamlanacak. 🎉
+
+Öğretmenin pull request'i açık halde görmek istediyse birleştirme, böyle bırak.
+
+🎉 Tamamlandı! Ekrandaki mor Merged yazısı, admin panelinin main dalına eklendiğini gösteriyor. Başka bir şey yapman gerekmiyor.
+
+Delete branch butonuna basma; öğretmenin dalı görmek isteyebilir.
+
+Sunumdan önce şunları bir kez göstererek dene:
+
+Panelden araç ekle ve ana sitede göründüğünü kontrol et.
+Tabloda ara, sonra aracı düzenle.
+Sil'e bas, onay sorusunun çıktığını ve aracın siteden de kalktığını gör.
+Sayfayı yenile, kayıtların kaybolmadığını göster.
+
+Öğretmenin "veriler nerede tutuluyor?" diye sorarsa: "Tarayıcının localStorage'ında; site ve panel aynı anahtarı (garajAraclar) kullanıyor."
+
+Eline sağlık, adım adım güzel götürdün. 👏
+
 
 VS Code'a geri döneceksin.
 
