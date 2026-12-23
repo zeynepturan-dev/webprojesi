@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim Paneli | Kişisel Araç Garajım</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--beton:#e9e8e4;--asfalt:#23262b;--sari:#f2b705;--beyaz:#fbfbf9;--kirmizi:#b3261e;--cizgi:#c9c7c0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--beton);color:var(--asfalt);line-height:1.5;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+h1,h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+[hidden]{display:none!important}
+nav{background:var(--asfalt);color:var(--beyaz);padding:24px 16px;border-right:6px solid var(--sari);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+nav h2{font-size:1.7rem;line-height:1.1;margin-bottom:18px}
+nav a{color:var(--beyaz);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:3px}
+nav a:hover{background:#3a3e45}
+nav .don{margin-top:auto;background:var(--sari);color:var(--asfalt);text-align:center}
+main{padding:28px;display:grid;gap:28px;align-content:start}
+h1{font-size:2.2rem}
+section h2{font-size:1.6rem;margin-bottom:12px}
+.kutu{background:var(--beyaz);border:2px solid var(--asfalt);border-radius:4px;padding:20px}
+.istatistik{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:14px}
+.istatistik strong{display:block;font:700 2.4rem 'Barlow Condensed','Arial Narrow',sans-serif}
+.alanlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{font-weight:600;font-size:.9rem}
+input,select{width:100%;padding:9px 11px;font:inherit;border:2px solid var(--cizgi);border-radius:3px;background:#fff;margin-top:4px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--sari)}
+button{font:inherit;font-weight:600;padding:8px 14px;border:2px solid var(--asfalt);border-radius:3px;background:var(--beyaz);color:var(--asfalt);cursor:pointer}
+.ana-btn{background:var(--sari)}
+.sil:hover{background:var(--kirmizi);color:#fff}
+.hata{color:var(--kirmizi);font-weight:600;min-height:1.5em;margin:8px 0}
+.kaydir{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--cizgi);white-space:nowrap}
+th{border-bottom:2px solid var(--asfalt)}
+td button{padding:4px 10px;margin-right:6px}
+ul{list-style:none;padding:0}
+li{padding:7px 0;border-bottom:1px solid var(--cizgi)}
+@media (max-width:800px){
+  body{grid-template-columns:1fr}
+  nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:6px solid var(--sari)}
+  nav h2{width:100%;margin:0}
+  nav .don{margin:0}
+  main{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>Garaj Yönetimi</h2>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#ekle">Araç ekle</a>
+  <a href="#liste">Araç listesi</a>
+  <a class="don" href="index.html">Ana siteye dön</a>
+</nav>
+
+<main>
+  <section id="dashboard">
+    <h1>Dashboard</h1>
+    <div class="istatistik">
+      <div class="kutu">Toplam kayıt<strong id="toplam"></strong></div>
+      <div class="kutu">Favori araç<strong id="favoriSayisi"></strong></div>
+      <div class="kutu">En yaygın yakıt<strong id="yayginYakit"></strong></div>
+      <div class="kutu">Ortalama model yılı<strong id="ortYil"></strong></div>
+    </div>
+  </section>
+
+  <section class="kutu">
+    <h2>Son eklenen kayıtlar</h2>
+    <ul id="sonKayitlar"></ul>
+  </section>
+
+  <section id="ekle" class="kutu">
+    <h2 id="formBaslik">Yeni araç ekle</h2>
+    <form id="aracForm" novalidate>
+      <div class="alanlar">
+        <label>Marka *<input id="marka"></label>
+        <label>Model *<input id="model"></label>
+        <label>Model yılı *<input id="yil" type="number"></label>
+        <label>Yakıt türü *
+          <select id="yakit">
+            <option value="">Seçiniz</option>
+            <option>Benzin</option><option>Dizel</option><option>LPG</option><option>Hibrit</option><option>Elektrik</option>
+          </select>
+        </label>
+        <label>Plaka<input id="plaka" maxlength="12" placeholder="42 ABC 123"></label>
+        <label>Kilometre<input id="km" type="number" min="0"></label>
+      </div>
+      <p id="hata" class="hata" role="alert"></p>
+      <button type="submit" class="ana-btn" id="kaydetBtn">Aracı ekle</button>
+      <button type="button" id="iptalBtn" hidden>Vazgeç</button>
+    </form>
+  </section>
+
+  <section id="liste" class="kutu">
+    <h2>Araç listesi</h2>
+    <input type="search" id="arama" placeholder="ID, marka, model, plaka veya yakıt ara" aria-label="Tabloda ara">
+    <div class="kaydir">
+      <table>
+        <thead><tr><th>ID</th><th>Marka</th><th>Model</th><th>Yıl</th><th>Yakıt</th><th>Plaka</th><th>Km</th><th>İşlemler</th></tr></thead>
+        <tbody id="tablo"></tbody>
+      </table>
+    </div>
+    <p id="bos" hidden></p>
+  </section>
+</main>
+
+<script>
+const ANAHTAR = "garajAraclar"; // ana siteyle aynı anahtar
+const $ = id => document.getElementById(id);
+let araclar = [];
+let duzenlenenId = null;
+
+function oku() { araclar = JSON.parse(localStorage.getItem(ANAHTAR)) || []; }
+function kaydet() { localStorage.setItem(ANAHTAR, JSON.stringify(araclar)); }
+
+function hucre(satir, deger) {
+  const td = document.createElement("td");
+  td.textContent = deger;
+  satir.appendChild(td);
+  return td;
+}
+
+function buton(yazi, sinif, islem) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = yazi;
+  b.className = sinif;
+  b.addEventListener("click", islem);
+  return b;
+}
+
+function istatistikleriGoster() {
+  $("toplam").textContent = araclar.length;
+  $("favoriSayisi").textContent = araclar.filter(a => a.favori).length;
+
+  const sayim = {};
+  araclar.forEach(a => sayim[a.yakit] = (sayim[a.yakit] || 0) + 1);
+  const sirali = Object.keys(sayim).sort((x, y) => sayim[y] - sayim[x]);
+  $("yayginYakit").textContent = sirali[0] || "-";
+
+  $("ortYil").textContent = araclar.length
+    ? Math.round(araclar.reduce((t, a) => t + Number(a.yil), 0) / araclar.length)
+    : "-";
+
+  const liste = $("sonKayitlar");
+  liste.innerHTML = "";
+  [...araclar].sort((a, b) => b.id - a.id).slice(0, 5).forEach(a => {
+    const li = document.createElement("li");
+    li.textContent = a.marka + " " + a.model + " (" + a.yil + "), eklenme: " +
+      new Date(a.id).toLocaleDateString("tr-TR");
+    liste.appendChild(li);
+  });
+  if (!araclar.length) liste.innerHTML = "<li>Henüz kayıt yok.</li>";
+}
+
+function tabloyuGoster() {
+  const aranan = $("arama").value.trim().toLocaleLowerCase("tr");
+  const sonuc = araclar.filter(a =>
+    [a.id, a.marka, a.model, a.yil, a.yakit, a.plaka || ""]
+      .join(" ").toLocaleLowerCase("tr").includes(aranan));
+
+  $("tablo").innerHTML = "";
+  sonuc.forEach(a => {
+    const tr = document.createElement("tr");
+    [a.id, a.marka, a.model, a.yil, a.yakit, a.plaka || "-", a.km ?? "-"].forEach(d => hucre(tr, d));
+    const td = hucre(tr, "");
+    td.append(buton("Düzenle", "", () => duzenle(a.id)), buton("Sil", "sil", () => sil(a.id)));
+    $("tablo").appendChild(tr);
+  });
+
+  $("bos").hidden = sonuc.length > 0;
+  $("bos").textContent = araclar.length ? "Aramaya uyan kayıt yok." : "Henüz kayıt yok. Yukarıdaki formdan araç ekleyin.";
+}
+
+function yenile() {
+  oku();
+  istatistikleriGoster();
+  tabloyuGoster();
+}
+
+function formuSifirla() {
+  $("aracForm").reset();
+  duzenlenenId = null;
+  $("hata").textContent = "";
+  $("formBaslik").textContent = "Yeni araç ekle";
+  $("kaydetBtn").textContent = "Aracı ekle";
+  $("iptalBtn").hidden = true;
+}
+
+$("aracForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const veri = {
+    marka: $("marka").value.trim(),
+    model: $("model").value.trim(),
+    yil: Number($("yil").value),
+    yakit: $("yakit").value,
+    plaka: $("plaka").value.trim().toLocaleUpperCase("tr"),
+    km: $("km").value === "" ? null : Number($("km").value)
+  };
+
+  if (!veri.marka || !veri.model || !$("yil").value || !veri.yakit) {
+    $("hata").textContent = "Yıldızlı alanları doldurun: marka, model, model yılı, yakıt türü.";
+    return;
+  }
+  if (veri.yil < 1950 || veri.yil > 2035) {
+    $("hata").textContent = "Model yılı 1950 ile 2035 arasında olmalı.";
+    return;
+  }
+  if (veri.km !== null && veri.km < 0) {
+    $("hata").textContent = "Kilometre 0 veya daha büyük olmalı.";
+    return;
+  }
+
+  oku();
+  if (duzenlenenId !== null) {
+    const arac = araclar.find(a => a.id === duzenlenenId);
+    if (arac) Object.assign(arac, veri);
+  } else {
+    araclar.push({ id: Date.now(), ...veri, favori: false });
+  }
+  kaydet();
+  formuSifirla();
+  yenile();
+});
+
+function duzenle(id) {
+  const a = araclar.find(x => x.id === id);
+  duzenlenenId = id;
+  ["marka", "model", "yil", "yakit", "plaka", "km"].forEach(k => $(k).value = a[k] ?? "");
+  $("formBaslik").textContent = "Aracı düzenle";
+  $("kaydetBtn").textContent = "Değişiklikleri kaydet";
+  $("iptalBtn").hidden = false;
+  $("ekle").scrollIntoView();
+  $("marka").focus({ preventScroll: true });
+}
+
+function sil(id) {
+  const a = araclar.find(x => x.id === id);
+  if (!confirm(a.marka + " " + a.model + " aracı silinsin mi?")) return;
+  oku();
+  araclar = araclar.filter(x => x.id !== id);
+  kaydet();
+  if (duzenlenenId === id) formuSifirla();
+  yenile();
+}
+
+$("iptalBtn").addEventListener("click", formuSifirla);
+$("arama").addEventListener("input", tabloyuGoster);
+window.addEventListener("storage", yenile);   // başka sekmedeki değişiklik
+window.addEventListener("pageshow", yenile);  // geri tuşuyla dönüş
+yenile();
+</script>
+</body>
+</html>
