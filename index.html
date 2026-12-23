@@ -131,8 +131,12 @@ input:focus,select:focus,.btn:focus-visible,.filtre:focus-visible,.ikon-btn:focu
         <h1>Kişisel Araç Garajım</h1>
         <p id="karsilama"></p>
       </div>
-      <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+      <div>
+        <a href="admin.html" class="btn btn-ikinci" style="text-decoration:none">Yönetim paneli</a>
+        <button id="cikisBtn" class="btn btn-ikinci" type="button">Kullanıcıyı değiştir</button>
+      </div>
     </header>
+    
 
     <main class="ana">
       <!-- Form -->
@@ -321,6 +325,10 @@ function listele() {
     ust.querySelector(".model").textContent = a.model;
     ust.querySelector(".yil").textContent = a.yil;
     ust.querySelector(".yakit").textContent = a.yakit;
+        const ek = document.createElement("p");
+    ek.className = "marka";
+    ek.textContent = [a.plaka, a.km != null ? a.km.toLocaleString("tr-TR") + " km" : ""].filter(Boolean).join(", ");
+    ust.appendChild(ek);
 
     const alt = document.createElement("div");
     alt.className = "kart-alt";
@@ -398,7 +406,13 @@ document.querySelectorAll(".filtre").forEach(function (btn) {
   });
 });
 arama.addEventListener("input", listele);
-
+function verileriYenile() {
+  araclar = JSON.parse(localStorage.getItem(ANAHTAR_ARAC)) || [];
+  formuSifirla();
+  kullaniciyiGoster();
+}
+window.addEventListener("storage", verileriYenile);
+window.addEventListener("pageshow", function (e) { if (e.persisted) verileriYenile(); });
 // ---------- Başlat ----------
 kullaniciyiGoster();
 
